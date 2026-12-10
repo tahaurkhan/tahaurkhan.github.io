@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahaur Khan | Software Developer &amp; QA Engineer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-info .role {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .meta-row a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .meta-row a:hover {
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-whatsapp {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--surface-alt);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .skill-box h3 {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--bg);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Projects & Experience */
+    .item {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-title a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item-title a:hover {
+      text-decoration: underline;
+    }
+
+    .item-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .item p, .item ul {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    .item ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .item li {
+      margin-bottom: 4px;
+    }
+
+    /* Contact & Direct Message */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 24px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: var(--surface-alt);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-card strong {
+      font-size: 0.96rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    #formStatus {
+      font-size: 0.88rem;
+      color: #4ade80;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      header, section {
+        padding: 22px 18px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Clean A4 PDF Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+        padding: 0;
+      }
+      header, section, .skill-box {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        color: #111827;
+        box-shadow: none;
+      }
+      .hero-actions, #contact, footer {
+        display: none;
+      }
+      h2, .hero-info .role, .item-title a {
+        color: #0369a1;
+      }
+      .summary, .item p, .item ul, .tag {
+        color: #1f2937;
+        background: #f3f4f6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="hero-info">
+        <h1>Tahaur Nazrul Islam Khan</h1>
+        <div class="role">Software Developer (Java / Kotlin / C#) &amp; Manual QA Engineer</div>
+        <div class="meta-row">
+          <span>📍 Mumbai, Maharashtra, India</span>
+          <span>📞 <a href="tel:+919326964930">+91 93269 64930</a></span>
+          <span>✉️ <a href="mailto:xtahaur@gmail.com">xtahaur@gmail.com</a></span>
+          <span>💻 <a href="https://github.com/tahaurkhan" target="_blank" rel="noopener">github.com/tahaurkhan</a></span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Send Direct Message</a>
+        <a href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20visited%20your%20CV%20website." target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp DM</a>
+        <button onclick="window.print()" class="btn btn-outline">Save PDF CV</button>
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Bachelor of Computer Applications (BCA) graduate pursuing a Master of Computer Applications (MCA), with hands-on experience building native Android apps, cross-platform desktop utilities, and performing structured manual Quality Assurance (QA) testing. Skilled in Java, Kotlin, C#, SQL, and bug reporting across Linux and Android environments.
+      </p>
+    </section>
+
+    <!-- Technical Skills -->
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Java (17 / 21 / 25)</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">C#</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML / CSS</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Android &amp; Desktop UI</h3>
+          <div class="tags">
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Jetpack Glance</span>
+            <span class="tag">OpenGL ES 3.0</span>
+            <span class="tag">JavaFX</span>
+            <span class="tag">Avalonia UI</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Databases, Tools &amp; QA</h3>
+          <div class="tags">
+            <span class="tag">SQLite &amp; Room DB</span>
+            <span class="tag">Gradle &amp; Maven</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Linux &amp; ADB</span>
+            <span class="tag">Manual QA &amp; Bug Reporting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <h2>Projects</h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Doomsday Clock &amp; Cyber Wallpapers (Android App &amp; Widget)</div>
+          <div class="item-sub">Kotlin • Jetpack Compose • Jetpack Glance • AdMob</div>
+        </div>
+        <ul>
+          <li>Built and published a native Android application and home-screen widget featuring optimized cyber wallpapers and live countdown displays.</li>
+          <li>Integrated Google AdMob monetization and shipped signed release artifacts (AAB/APK).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR" target="_blank" rel="noopener">Smart File Duplicate Detector &amp; Organizer (HashClean)</a>
+          </div>
+          <div class="item-sub">Java 25 • JavaFX • SQLite • Maven</div>
+        </div>
+        <ul>
+          <li>Developed a cross-platform desktop utility that detects duplicate files accurately using SHA-256 and MD5 cryptographic hashing.</li>
+          <li>Packaged native Linux (<code>.deb</code>) and Windows (<code>.exe</code>) installers with automated GitHub CI builds.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">FileNexus — Desktop File Indexer</div>
+          <div class="item-sub">C# • Avalonia UI • SQLite</div>
+        </div>
+        <ul>
+          <li>Designed a cross-platform desktop application for rapid system-wide file indexing categorized by file extension and MIME metadata.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">VoxelCubeLauncher (In Development)</div>
+          <div class="item-sub">Kotlin • OpenGL ES 3.0 • Jetpack Compose • Room</div>
+        </div>
+        <ul>
+          <li>Architecting a lightweight 3D voxel Android home-screen launcher with interactive app cubes, multi-block widgets, and custom OpenGL ES rendering.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience & Certifications -->
+    <section>
+      <h2>Experience &amp; Simulations</h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Manual QA &amp; Crowdtesting Contributor</div>
+          <div class="item-sub">uTest • Testlio • Open Source</div>
+        </div>
+        <ul>
+          <li>Execute functional, UI, and regression test cases across Android and Linux environments, filing reproducible bug reports with logs and screen recordings.</li>
+          <li>Completed structured QA workflow and bug evaluation for AIVOA.AI and open-source desktop software builds.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Tata iQ — GenAI Powered Data Analytics Simulation</div>
+          <div class="item-sub">Forage Virtual Experience • Aug 2026</div>
+        </div>
+        <ul>
+          <li>Performed exploratory data analysis, credit delinquency risk profiling, and AI-assisted collections strategy modeling.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Master of Computer Applications (MCA) — Pursuing</div>
+          <div class="item-sub">2026 – Present</div>
+        </div>
+        <p>Registered with UGC DEB &amp; Academic Bank of Credits (ABC) following CET qualification.</p>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Bachelor of Computer Applications (BCA)</div>
+          <div class="item-sub">Yashwantrao Chavan Maharashtra Open University • 2026</div>
+        </div>
+        <p>Completed core coursework in Object-Oriented Programming, Database Management Systems, Data Structures, and Software Engineering.</p>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Message -->
+    <section id="contact">
+      <h2>Contact &amp; Direct Message</h2>
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <a href="tel:+919326964930" class="contact-card">
+            <small>Phone / Call</small>
+            <strong>+91 93269 64930</strong>
+          </a>
+          <a href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20saw%20your%20CV%20website." target="_blank" rel="noopener" class="contact-card">
+            <small>Instant Direct Message</small>
+            <strong>Chat on WhatsApp →</strong>
+          </a>
+          <a href="mailto:xtahaur@gmail.com" class="contact-card">
+            <small>Email Address</small>
+            <strong>xtahaur@gmail.com</strong>
+          </a>
+          <a href="https://github.com/tahaurkhan" target="_blank" rel="noopener" class="contact-card">
+            <small>GitHub Portfolio</small>
+            <strong>github.com/tahaurkhan</strong>
+          </a>
+        </div>
+
+        <form id="dmForm">
+          <!-- Optional: Paste a free access_key from https://web3forms.com below for silent form delivery -->
+          <input type="hidden" id="web3Key" value="" />
+          <input type="text" id="senderName" placeholder="Your Name" required />
+          <input type="email" id="senderEmail" placeholder="Your Email Address" required />
+          <input type="text" id="subject" placeholder="Subject (e.g., Job Opportunity / Project Inquiry)" required />
+          <textarea id="message" placeholder="Write your direct message here..." required></textarea>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Mail / Message</button>
+            <span id="formStatus"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Tahaur Nazrul Islam Khan • Built &amp; hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("dmForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const accessKey = document.getElementById("web3Key").value.trim();
+      const status = document.getElementById("formStatus");
+
+      // If Web3Forms key is configured, send directly via API without leaving the page 
+      if (accessKey) {
+        status.textContent = "Sending...";
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: accessKey,
+              name: name,
+              email: email,
+              subject: subject,
+              message: message
+            })
+          });
+          const data = await res.json();
+          if (data.success) {
+            status.textContent = "Message sent directly to Tahaur!";
+            e.target.reset();
+            return;
+          }
+        } catch (err) {
+          // Falls back to mailto below if offline
+        }
+      }
+
+      // Default instant email fallback (opens visitor's mail app pre-addressed to you)
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      window.location.href = `mailto:x.tahaur@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = "Opening your email app to send...";
+    });
+  </script>
+</body>
+</html>

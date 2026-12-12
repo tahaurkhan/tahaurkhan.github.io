@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tahaur Khan | Software Developer &amp; QA Engineer</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -190,10 +191,56 @@
     }
 
     /* Projects & Experience */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .projects-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: #0f172a;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
     .item {
       margin-bottom: 20px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .item.hidden {
+      display: none;
     }
 
     .item:last-child {
@@ -215,6 +262,10 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .item-title a {
@@ -224,6 +275,34 @@
 
     .item-title a:hover {
       text-decoration: underline;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .badge-android {
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .badge-desktop {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .badge-web {
+      color: #c084fc;
+      border-color: rgba(192, 132, 252, 0.35);
+      background: rgba(192, 132, 252, 0.12);
     }
 
     .item-sub {
@@ -244,6 +323,107 @@
 
     .item li {
       margin-bottom: 4px;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-qr {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-qr:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* QR Modal */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .qr-modal.open {
+      display: flex;
+    }
+
+    .qr-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .qr-dialog h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .qr-dialog p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 228px;
+      min-height: 228px;
+      margin-bottom: 14px;
+    }
+
+    .qr-box img,
+    .qr-box canvas {
+      display: block;
+      max-width: 200px;
+      max-height: 200px;
+    }
+
+    .qr-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+
+    .qr-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Contact & Direct Message */
@@ -353,8 +533,8 @@
         color: #111827;
         box-shadow: none;
       }
-      .hero-actions, #contact, footer {
-        display: none;
+      .hero-actions, .projects-filter, .project-actions, .qr-modal, #contact, footer {
+        display: none !important;
       }
       h2, .hero-info .role, .item-title a {
         color: #0369a1;
@@ -433,52 +613,160 @@
       </div>
     </section>
 
-    <!-- Projects -->
-    <section>
-      <h2>Projects</h2>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">Doomsday Clock &amp; Cyber Wallpapers (Android App &amp; Widget)</div>
-          <div class="item-sub">Kotlin • Jetpack Compose • Jetpack Glance • AdMob</div>
+    <!-- My Projects -->
+    <section id="my-projects">
+      <div class="section-head">
+        <h2>My Projects</h2>
+        <div class="projects-filter" role="tablist" aria-label="Filter projects by platform">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="android">Android (APK)</button>
+          <button type="button" class="filter-btn" data-filter="desktop">Desktop</button>
+          <button type="button" class="filter-btn" data-filter="web">Web / UI</button>
         </div>
-        <ul>
-          <li>Built and published a native Android application and home-screen widget featuring optimized cyber wallpapers and live countdown displays.</li>
-          <li>Integrated Google AdMob monetization and shipped signed release artifacts (AAB/APK).</li>
-        </ul>
       </div>
 
-      <div class="item">
+      <div class="item" data-category="desktop" data-repo="SMART-FILE-DUPLICATE-DETECTOR">
         <div class="item-header">
           <div class="item-title">
-            <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR" target="_blank" rel="noopener">Smart File Duplicate Detector &amp; Organizer (HashClean)</a>
+            <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR" target="_blank" rel="noopener">Smart File Duplicate Detector (HashClean)</a>
+            <span class="badge badge-desktop">Desktop App</span>
           </div>
           <div class="item-sub">Java 25 • JavaFX • SQLite • Maven</div>
         </div>
         <ul>
-          <li>Developed a cross-platform desktop utility that detects duplicate files accurately using SHA-256 and MD5 cryptographic hashing.</li>
-          <li>Packaged native Linux (<code>.deb</code>) and Windows (<code>.exe</code>) installers with automated GitHub CI builds.</li>
+          <li>Cross-platform desktop utility that detects duplicate files accurately using SHA-256 and MD5 cryptographic hashing with SQLite caching.</li>
+          <li>Packaged native Linux (<code>.deb</code>), Windows (<code>.exe</code>), and runnable <code>.jar</code> builds via automated GitHub Releases.</li>
         </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases/download/v1.0.3/Smart.Duplicate.Detector-1.0.1.exe" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download .EXE (Windows)</a>
+          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases/download/v1.0.3/smart-duplicate-detector_1.0.1_amd64.deb" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Download .DEB (Linux)</a>
+          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases/download/v1.0.4/PR_1_FILE_DUPE-1.0-SNAPSHOT.jar" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Download .JAR (v1.0.4)</a>
+          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases" class="btn btn-outline btn-sm" target="_blank" rel="noopener">All Releases</a>
+        </div>
       </div>
 
-      <div class="item">
+      <div class="item" data-category="android" data-repo="" data-apk-url="">
         <div class="item-header">
-          <div class="item-title">FileNexus — Desktop File Indexer</div>
-          <div class="item-sub">C# • Avalonia UI • SQLite</div>
+          <div class="item-title">
+            <span>Doomsday Clock &amp; Cyber Wallpapers</span>
+            <span class="badge badge-android">Android APK</span>
+          </div>
+          <div class="item-sub">Kotlin • Jetpack Compose • Jetpack Glance • AdMob</div>
         </div>
         <ul>
-          <li>Designed a cross-platform desktop application for rapid system-wide file indexing categorized by file extension and MIME metadata.</li>
+          <li>Native Android application and home-screen widget featuring optimized cyber wallpapers and live countdown displays.</li>
+          <li>Integrated Google AdMob monetization and built signed release artifacts (AAB/APK).</li>
         </ul>
+        <div class="project-actions">
+          <button type="button" class="btn btn-primary btn-sm js-apk-download btn-disabled" title="Attach APK release URL to enable direct download">APK Coming Soon</button>
+          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="Doomsday Clock &amp; Cyber Wallpapers" data-apk-url="">QR Code (Install on Phone)</button>
+        </div>
       </div>
 
-      <div class="item">
+      <div class="item" data-category="android" data-repo="voxelCubeLauncher" data-apk-url="">
         <div class="item-header">
-          <div class="item-title">VoxelCubeLauncher (In Development)</div>
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/voxelCubeLauncher" target="_blank" rel="noopener">VoxelCubeLauncher</a>
+            <span class="badge badge-android">Android APK</span>
+          </div>
           <div class="item-sub">Kotlin • OpenGL ES 3.0 • Jetpack Compose • Room</div>
         </div>
         <ul>
-          <li>Architecting a lightweight 3D voxel Android home-screen launcher with interactive app cubes, multi-block widgets, and custom OpenGL ES rendering.</li>
+          <li>Lightweight 3D voxel Android home-screen launcher featuring interactive app cubes, multi-block widgets, and custom OpenGL ES 3.0 rendering.</li>
         </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/voxelCubeLauncher/releases" class="btn btn-primary btn-sm js-apk-download" target="_blank" rel="noopener">APK Releases</a>
+          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="VoxelCubeLauncher" data-apk-url="">QR Code (Install on Phone)</button>
+          <a href="https://github.com/tahaurkhan/voxelCubeLauncher" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div class="item" data-category="desktop" data-repo="File_nexux">
+        <div class="item-header">
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/File_nexux" target="_blank" rel="noopener">FileNexus — Desktop File Indexer</a>
+            <span class="badge badge-desktop">Desktop App</span>
+          </div>
+          <div class="item-sub">C# • Avalonia UI • SQLite</div>
+        </div>
+        <ul>
+          <li>High-performance, local-first, privacy-focused desktop file indexing and management engine categorized by extension and MIME metadata.</li>
+        </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/File_nexux/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download Source (.ZIP)</a>
+          <a href="https://github.com/tahaurkhan/File_nexux/releases" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/tahaurkhan/File_nexux" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div class="item" data-category="android" data-repo="WALL-SPACE-UI" data-apk-url="">
+        <div class="item-header">
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/WALL-SPACE-UI" target="_blank" rel="noopener">WALL-SPACE-UI</a>
+            <span class="badge badge-android">Android APK</span>
+          </div>
+          <div class="item-sub">Kotlin • Android • Gradle</div>
+        </div>
+        <ul>
+          <li>Native Android wallpaper UI project built in Kotlin with modern Material layout and resource management.</li>
+        </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/WALL-SPACE-UI/releases" class="btn btn-primary btn-sm js-apk-download" target="_blank" rel="noopener">APK Releases</a>
+          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="WALL-SPACE-UI" data-apk-url="">QR Code (Install on Phone)</button>
+          <a href="https://github.com/tahaurkhan/WALL-SPACE-UI" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div class="item" data-category="android" data-repo="THEME-MAPPING" data-apk-url="">
+        <div class="item-header">
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/THEME-MAPPING" target="_blank" rel="noopener">THEME-MAPPING</a>
+            <span class="badge badge-android">Android APK</span>
+          </div>
+          <div class="item-sub">Kotlin • Android • Gradle</div>
+        </div>
+        <ul>
+          <li>Android theming and color/asset mapping utility written in Kotlin for testing dynamic UI themes.</li>
+        </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/THEME-MAPPING/releases" class="btn btn-primary btn-sm js-apk-download" target="_blank" rel="noopener">APK Releases</a>
+          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="THEME-MAPPING" data-apk-url="">QR Code (Install on Phone)</button>
+          <a href="https://github.com/tahaurkhan/THEME-MAPPING" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div class="item" data-category="web" data-repo="THEMEHOSTPOT">
+        <div class="item-header">
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/THEMEHOSTPOT" target="_blank" rel="noopener">THEMEHOSTPOT</a>
+            <span class="badge badge-web">Web / UI</span>
+          </div>
+          <div class="item-sub">HTML • CSS • Web</div>
+        </div>
+        <ul>
+          <li>Web-based theme showcase and hotspot UI prototype hosted on GitHub.</li>
+        </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/THEMEHOSTPOT/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download Source (.ZIP)</a>
+          <a href="https://github.com/tahaurkhan/THEMEHOSTPOT" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div class="item" data-category="web" data-repo="dupelicte-file-dedector">
+        <div class="item-header">
+          <div class="item-title">
+            <a href="https://github.com/tahaurkhan/dupelicte-file-dedector" target="_blank" rel="noopener">Duplicate File Detector (Web Prototype)</a>
+            <span class="badge badge-web">Web / UI</span>
+          </div>
+          <div class="item-sub">TypeScript • Vite • Web</div>
+        </div>
+        <ul>
+          <li>TypeScript &amp; Vite web prototype exploring browser-based duplicate file detection workflows.</li>
+        </ul>
+        <div class="project-actions">
+          <a href="https://github.com/tahaurkhan/dupelicte-file-dedector/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download Source (.ZIP)</a>
+          <a href="https://github.com/tahaurkhan/dupelicte-file-dedector" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
       </div>
     </section>
 
@@ -570,7 +858,138 @@
     </footer>
   </div>
 
+  <!-- APK QR Code Modal -->
+  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="qr-dialog">
+      <h3 id="qrTitle">Install on Android</h3>
+      <p id="qrSubtitle">Scan this QR code with your phone camera to download the APK.</p>
+      <div id="qrBox" class="qr-box"></div>
+      <div id="qrNote" class="qr-note"></div>
+      <div class="qr-actions">
+        <a id="qrDownloadLink" href="#" class="btn btn-primary btn-sm" target="_blank" rel="noopener" style="display:none;">Download APK</a>
+        <button type="button" id="qrCloseBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // Project category filter
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll("#my-projects .item").forEach((item) => {
+          const match = filter === "all" || item.dataset.category === filter;
+          item.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // QR Code Modal for Android APKs
+    const qrModal = document.getElementById("qrModal");
+    const qrTitle = document.getElementById("qrTitle");
+    const qrSubtitle = document.getElementById("qrSubtitle");
+    const qrBox = document.getElementById("qrBox");
+    const qrNote = document.getElementById("qrNote");
+    const qrDownloadLink = document.getElementById("qrDownloadLink");
+
+    function renderQrForUrl(url) {
+      qrBox.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrBox, {
+          text: url,
+          width: 200,
+          height: 200,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const img = document.createElement("img");
+        img.alt = "APK Download QR Code";
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+        qrBox.appendChild(img);
+      }
+    }
+
+    function openQrModal(projectName, apkUrl, repoName) {
+      qrTitle.textContent = `${projectName} — Install on Phone`;
+      if (apkUrl) {
+        qrSubtitle.textContent = "Scan this QR code with your Android camera to download and install the APK.";
+        qrBox.style.display = "inline-flex";
+        renderQrForUrl(apkUrl);
+        qrNote.textContent = apkUrl;
+        qrDownloadLink.href = apkUrl;
+        qrDownloadLink.textContent = "Download APK";
+        qrDownloadLink.style.display = "inline-flex";
+      } else {
+        const fallbackUrl = repoName
+          ? `https://github.com/tahaurkhan/${repoName}/releases`
+          : "https://github.com/tahaurkhan";
+        qrSubtitle.textContent = "No .apk asset is published on GitHub Releases yet. Scan to open the Releases page, or upload an .apk release to activate direct install.";
+        qrBox.style.display = "inline-flex";
+        renderQrForUrl(fallbackUrl);
+        qrNote.textContent = fallbackUrl;
+        qrDownloadLink.href = fallbackUrl;
+        qrDownloadLink.textContent = "Open Releases";
+        qrDownloadLink.style.display = "inline-flex";
+      }
+      qrModal.classList.add("open");
+    }
+
+    document.querySelectorAll(".js-qr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".item");
+        const apkUrl = btn.dataset.apkUrl || (card ? card.dataset.apkUrl : "");
+        const repoName = card ? card.dataset.repo : "";
+        openQrModal(btn.dataset.project || "Android App", apkUrl, repoName);
+      });
+    });
+
+    document.getElementById("qrCloseBtn").addEventListener("click", () => {
+      qrModal.classList.remove("open");
+    });
+
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") qrModal.classList.remove("open");
+    });
+
+    // Auto-detect published APK assets from GitHub Releases
+    async function hydrateAndroidApkReleases() {
+      const androidCards = document.querySelectorAll('#my-projects .item[data-category="android"][data-repo]');
+      for (const card of androidCards) {
+        const repo = card.dataset.repo;
+        if (!repo) continue;
+        try {
+          const res = await fetch(`https://api.github.com/repos/tahaurkhan/${repo}/releases/latest`);
+          if (!res.ok) continue;
+          const release = await res.json();
+          const apkAsset = (release.assets || []).find((a) => a.name.toLowerCase().endsWith(".apk"));
+          if (!apkAsset) continue;
+
+          card.dataset.apkUrl = apkAsset.browser_download_url;
+          const dlBtn = card.querySelector(".js-apk-download");
+          if (dlBtn) {
+            dlBtn.href = apkAsset.browser_download_url;
+            dlBtn.textContent = `Download APK (${release.tag_name || "Latest"})`;
+            dlBtn.classList.remove("btn-disabled");
+          }
+          const qrBtn = card.querySelector(".js-qr-btn");
+          if (qrBtn) {
+            qrBtn.dataset.apkUrl = apkAsset.browser_download_url;
+          }
+        } catch (err) {
+          // Keep static fallback links if GitHub API is unavailable or rate-limited
+        }
+      }
+    }
+    hydrateAndroidApkReleases();
+
     document.getElementById("dmForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       const name = document.getElementById("senderName").value.trim();

@@ -3,19 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tahaur Khan | Software Developer &amp; QA Engineer</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <title>README.md — tahaur-portfolio — Visual Studio Code</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --green: #22c55e;
-      --border: #334155;
+      --bg-editor: #1e1e1e;
+      --bg-sidebar: #252526;
+      --bg-activity: #333333;
+      --bg-titlebar: #3c3c3c;
+      --bg-tab-inactive: #2d2d2d;
+      --bg-tab-active: #1e1e1e;
+      --bg-terminal: #1e1e1e;
+      --bg-input: #252526;
+      --bg-hover: #2a2d2e;
+      --bg-selection: #094771;
+      --border: #2b2b2b;
+      --border-strong: #3e3e42;
+      --status-bg: #007acc;
+      --status-fg: #ffffff;
+      --text: #d4d4d4;
+      --muted: #858585;
+      --icon-muted: #9d9d9d;
+      --accent: #3794ff;
+      --kw: #569cd6;
+      --ctrl: #c586c0;
+      --type: #4ec9b0;
+      --prop: #9cdcfe;
+      --str: #ce9178;
+      --num: #b5cea8;
+      --fn: #dcdcaa;
+      --cmt: #6a9955;
+      --err: #f44747;
+      --ok: #89d185;
+      --warn: #cca700;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     * {
@@ -24,1012 +45,1856 @@
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-editor);
       color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px 64px;
+      font-family: var(--font-ui);
+      font-size: 13px;
     }
 
-    .container {
+    /* IDE Shell */
+    .ide-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Title Bar */
+    .titlebar {
+      height: 34px;
+      min-height: 34px;
+      background: var(--bg-titlebar);
+      border-bottom: 1px solid #252526;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      user-select: none;
+      gap: 12px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-close { background: #ff5f56; }
+    .dot-min { background: #ffbd2e; }
+    .dot-max { background: #27c93f; }
+
+    .titlebar-center {
+      font-size: 12px;
+      color: #cccccc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      flex: 1;
+    }
+
+    .titlebar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tb-btn {
+      background: #2d2d2d;
+      color: #cccccc;
+      border: 1px solid #454545;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tb-btn:hover {
+      background: #3a3d41;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Main Workspace Row */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Activity Bar */
+    .activity-bar {
+      width: 48px;
+      min-width: 48px;
+      background: var(--bg-activity);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-right: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .activity-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 2px;
+    }
+
+    .act-btn {
+      width: 48px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      color: var(--icon-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .act-btn:hover {
+      color: #ffffff;
+    }
+
+    .act-btn.active {
+      color: #ffffff;
+      border-left-color: #ffffff;
+    }
+
+    .act-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Sidebar Explorer */
+    .sidebar {
+      width: 245px;
+      min-width: 245px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      overflow-y: auto;
+    }
+
+    .sidebar.collapsed {
+      display: none;
+    }
+
+    .sidebar-header {
+      padding: 10px 14px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #bbbbbb;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tree-section-title {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cccccc;
+      background: #2b2b2c;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .file-list {
+      list-style: none;
+      padding: 4px 0;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px 5px 22px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #cccccc;
+      transition: background 0.1s ease;
+    }
+
+    .file-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .file-item.active {
+      background: var(--bg-selection);
+      color: #ffffff;
+    }
+
+    .file-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 22px;
+      text-align: center;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+
+    .badge-md { color: #519aba; }
+    .badge-json { color: #cbcb41; }
+    .badge-ts { color: #3178c6; }
+    .badge-yml { color: #a074c4; }
+    .badge-sh { color: #89e051; }
+    .badge-apk { color: #3ddc84; }
+
+    .folder-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px 5px 18px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #cccccc;
+      user-select: none;
+    }
+
+    .folder-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .folder-children {
+      list-style: none;
+    }
+
+    .folder-children.collapsed {
+      display: none;
+    }
+
+    .folder-children .file-item {
+      padding-left: 34px;
+    }
+
+    /* Project Release Page inside Editor */
+    .project-page {
+      padding: 12px 24px 36px;
       max-width: 900px;
-      margin: 0 auto;
+      font-family: var(--font-ui);
+      color: var(--text);
     }
 
-    /* Header / Hero */
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
+    .project-hero-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 20px;
-    }
-
-    .hero-info h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .hero-info .role {
-      color: var(--accent);
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .meta-row a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .meta-row a:hover {
-      color: var(--accent);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0f172a;
-    }
-
-    .btn-primary:hover {
-      background: #7dd3fc;
-    }
-
-    .btn-whatsapp {
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border-color: rgba(34, 197, 94, 0.35);
-    }
-
-    .btn-whatsapp:hover {
-      background: rgba(34, 197, 94, 0.25);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Sections */
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 32px;
-      margin-bottom: 24px;
-    }
-
-    h2 {
-      font-size: 1.2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 18px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .summary {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .skill-box {
-      background: var(--surface-alt);
-      padding: 16px;
-      border-radius: 12px;
-    }
-
-    .skill-box h3 {
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      background: var(--bg);
-      color: #cbd5e1;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    /* Projects & Experience */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-strong);
       margin-bottom: 18px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .section-head h2 {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .projects-filter {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-btn {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      color: #0f172a;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .item {
-      margin-bottom: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .item.hidden {
-      display: none;
-    }
-
-    .item:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .item-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .item-title {
-      font-size: 1.05rem;
+    .project-hero-head h1 {
+      font-size: 22px;
       font-weight: 700;
-      color: var(--text);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .item-title a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .item-title a:hover {
-      text-decoration: underline;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: var(--bg);
-    }
-
-    .badge-android {
-      color: #4ade80;
-      border-color: rgba(34, 197, 94, 0.35);
-      background: rgba(34, 197, 94, 0.12);
-    }
-
-    .badge-desktop {
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    .badge-web {
-      color: #c084fc;
-      border-color: rgba(192, 132, 252, 0.35);
-      background: rgba(192, 132, 252, 0.12);
-    }
-
-    .item-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .item p, .item ul {
-      color: #cbd5e1;
-      font-size: 0.94rem;
-    }
-
-    .item ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    .item li {
+      color: #ffffff;
       margin-bottom: 4px;
     }
 
-    .project-actions {
+    .project-tagline {
+      color: #a9a9a9;
+      font-size: 13.5px;
+      max-width: 620px;
+    }
+
+    .project-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-    }
-
-    .btn-qr {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .btn-qr:hover {
-      background: rgba(56, 189, 248, 0.22);
-    }
-
-    .btn-disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    /* QR Modal */
-    .qr-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(4px);
-      display: none;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
     }
 
-    .qr-modal.open {
-      display: flex;
+    .p-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #252526;
+      border: 1px solid var(--border-strong);
+      color: #cccccc;
     }
 
-    .qr-dialog {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 360px;
+    .p-badge-ver {
+      color: #3ddc84;
+      border-color: rgba(61, 220, 132, 0.4);
+      background: rgba(61, 220, 132, 0.1);
+    }
+
+    .p-badge-count {
+      color: #4fc1ff;
+      border-color: rgba(79, 193, 255, 0.4);
+      background: rgba(79, 193, 255, 0.1);
+    }
+
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .project-img-card {
+      background: #252526;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      display: block;
+      text-decoration: none;
+    }
+
+    .project-img-card img {
       width: 100%;
-      text-align: center;
-      position: relative;
+      height: 210px;
+      object-fit: cover;
+      display: block;
     }
 
-    .qr-dialog h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .qr-dialog p {
-      font-size: 0.86rem;
+    .project-img-cap {
+      padding: 7px 10px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
     }
 
-    .qr-box {
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 12px;
+    .project-install-box {
+      display: grid;
+      grid-template-columns: 1.3fr auto;
+      gap: 18px;
+      align-items: center;
+      background: #252526;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid #3ddc84;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .install-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .install-meta {
+      font-size: 12.5px;
+      color: #a9a9a9;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .install-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-apk {
+      background: #1f883d;
+      color: #ffffff;
+      border: 1px solid #2ea043;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-width: 228px;
-      min-height: 228px;
-      margin-bottom: 14px;
+      gap: 6px;
     }
 
-    .qr-box img,
-    .qr-box canvas {
+    .btn-apk:hover {
+      background: #238636;
+    }
+
+    .qr-install-card {
+      background: #1e1e1e;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      width: 176px;
+    }
+
+    .qr-white {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .qr-white img {
       display: block;
-      max-width: 200px;
-      max-height: 200px;
+      width: 136px;
+      height: 136px;
     }
 
-    .qr-note {
-      font-size: 0.78rem;
+    .qr-label {
+      font-size: 11px;
+      color: #cccccc;
+      line-height: 1.35;
+    }
+
+    .qr-mobile-toggle {
+      display: none;
+    }
+
+    .project-features h2 {
+      font-size: 15px;
+      color: var(--kw);
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-features ul {
+      padding-left: 20px;
+      color: #d4d4d4;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .project-features li {
+      margin-bottom: 5px;
+    }
+
+    .project-features code {
+      font-family: var(--font-mono);
+      background: #2d2d2d;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+      color: #ce9178;
+    }
+
+    @media (max-width: 700px) {
+      .project-install-box {
+        grid-template-columns: 1fr;
+      }
+      .qr-install-card {
+        display: none;
+        width: 100%;
+      }
+      .qr-install-card.show-mobile {
+        display: block;
+      }
+      .qr-mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    .sidebar-meta {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
       color: var(--muted);
-      margin-bottom: 14px;
-      word-break: break-all;
+      line-height: 1.5;
     }
 
-    .qr-actions {
+    .sidebar-meta a {
+      color: var(--prop);
+      text-decoration: none;
+    }
+
+    .sidebar-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Editor + Terminal Column */
+    .main-column {
+      flex: 1;
+      min-width: 0;
       display: flex;
-      justify-content: center;
-      gap: 10px;
+      flex-direction: column;
+      background: var(--bg-editor);
+    }
+
+    /* Tab Bar */
+    .tab-bar {
+      height: 36px;
+      min-height: 36px;
+      background: #252526;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      background: var(--bg-tab-inactive);
+      border-right: 1px solid var(--border);
+      border-top: 2px solid transparent;
+      color: #969696;
+      cursor: pointer;
+      font-size: 12.5px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .tab:hover {
+      background: #2a2d2e;
+      color: #cccccc;
+    }
+
+    .tab.active {
+      background: var(--bg-tab-active);
+      color: #ffffff;
+      border-top-color: var(--accent);
+    }
+
+    .tab-close {
+      background: transparent;
+      border: none;
+      color: #858585;
+      font-size: 14px;
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .tab-close:hover {
+      background: #3e3e42;
+      color: #ffffff;
+    }
+
+    /* Breadcrumb Bar */
+    .breadcrumbs {
+      height: 24px;
+      min-height: 24px;
+      background: var(--bg-editor);
+      border-bottom: 1px solid #252526;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #a9a9a9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumbs .sep {
+      color: #6e6e6e;
+    }
+
+    /* Code Viewport */
+    .editor-viewport {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 12px 0 28px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .code-file {
+      display: none;
+    }
+
+    .code-file.active {
+      display: block;
+    }
+
+    .code-line {
+      display: flex;
+      align-items: flex-start;
+      padding: 0 16px 0 0;
+      min-height: 21.6px;
+    }
+
+    .code-line:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .ln {
+      width: 52px;
+      min-width: 52px;
+      text-align: right;
+      padding-right: 16px;
+      color: #6e7681;
+      user-select: none;
+      font-size: 12px;
+    }
+
+    .lc {
+      flex: 1;
+      min-width: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Syntax Tokens */
+    .kw { color: var(--kw); }
+    .ctrl { color: var(--ctrl); }
+    .type { color: var(--type); }
+    .prop { color: var(--prop); }
+    .str { color: var(--str); }
+    .num { color: var(--num); }
+    .fn { color: var(--fn); }
+    .cmt { color: var(--cmt); font-style: italic; }
+    .md-h { color: var(--kw); font-weight: 700; }
+    .md-b { color: #dcdcaa; font-weight: 700; }
+
+    .code-link {
+      color: #4fc1ff;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .code-link:hover {
+      color: #9cdcfe;
+      text-decoration-style: solid;
+    }
+
+    .inline-pill {
+      display: inline-block;
+      background: #264f78;
+      color: #d7ecff;
+      border: 1px solid #3794ff;
+      border-radius: 3px;
+      padding: 0 6px;
+      font-size: 11.5px;
+      text-decoration: none;
+      margin: 0 2px;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+
+    .inline-pill:hover {
+      background: #007acc;
+      color: #ffffff;
+    }
+
+    /* Embedded Contact Form inside contact.sh */
+    .ide-form-wrap {
+      margin: 10px 16px 10px 52px;
+      max-width: 580px;
+      background: #252526;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px;
+      font-family: var(--font-ui);
+    }
+
+    .ide-form-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    /* Contact & Direct Message */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 24px;
+    .ide-form-title span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cmt);
     }
 
-    .contact-cards {
+    .ide-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .contact-card {
-      background: var(--surface-alt);
-      padding: 14px 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--text);
-      border: 1px solid transparent;
-      transition: 0.2s;
-    }
-
-    .contact-card:hover {
-      border-color: var(--accent);
-    }
-
-    .contact-card small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .contact-card strong {
-      font-size: 0.96rem;
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    input, textarea {
+    .ide-input, .ide-textarea {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      background: #1e1e1e;
       color: var(--text);
-      font-family: inherit;
-      font-size: 0.94rem;
+      border: 1px solid #3e3e42;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: var(--font-ui);
+      font-size: 13px;
     }
 
-    input:focus, textarea:focus {
+    .ide-input:focus, .ide-textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
 
-    textarea {
-      min-height: 110px;
+    .ide-textarea {
+      min-height: 92px;
       resize: vertical;
     }
 
-    .form-actions {
+    .ide-form-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-vscode {
+      background: #0e639c;
+      color: #ffffff;
+      border: 1px solid #1177bb;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-vscode:hover {
+      background: #1177bb;
+    }
+
+    .btn-vscode-sec {
+      background: #3a3d41;
+      color: #ffffff;
+      border: 1px solid #454545;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-vscode-sec:hover {
+      background: #45494e;
     }
 
     #formStatus {
-      font-size: 0.88rem;
-      color: #4ade80;
+      font-size: 12px;
+      color: var(--ok);
     }
 
-    footer {
+    /* Empty Editor Watermark */
+    .empty-editor {
+      display: none;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: #6e7681;
       text-align: center;
+      padding: 24px;
+      font-family: var(--font-ui);
+    }
+
+    .empty-editor.active {
+      display: flex;
+    }
+
+    .empty-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Bottom Terminal Panel */
+    .terminal-panel {
+      height: 215px;
+      min-height: 150px;
+      background: var(--bg-terminal);
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .terminal-panel.hidden {
+      display: none;
+    }
+
+    .terminal-header {
+      height: 30px;
+      min-height: 30px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2b2b2b;
+      font-size: 11px;
+      user-select: none;
+    }
+
+    .terminal-tabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .terminal-tab {
+      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--accent);
+      padding: 5px 0;
+    }
+
+    .terminal-sub {
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 12px;
+      font-family: var(--font-mono);
     }
 
-    @media (max-width: 720px) {
-      header, section {
-        padding: 22px 18px;
+    .terminal-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-icon-btn {
+      background: transparent;
+      border: none;
+      color: #cccccc;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .term-icon-btn:hover {
+      background: #3e3e42;
+      color: #ffffff;
+    }
+
+    .terminal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 14px 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      cursor: text;
+    }
+
+    .term-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 2px;
+    }
+
+    .term-prompt {
+      color: #4ec9b0;
+    }
+
+    .term-path {
+      color: #569cd6;
+    }
+
+    .term-out {
+      color: #cccccc;
+    }
+
+    .term-err {
+      color: #f48771;
+    }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+      min-width: 60px;
+    }
+
+    /* Status Bar */
+    .statusbar {
+      height: 22px;
+      min-height: 22px;
+      background: var(--status-bg);
+      color: var(--status-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 11.5px;
+      user-select: none;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .status-item {
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-item:hover {
+      opacity: 0.85;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 20;
+    }
+
+    @media (max-width: 600px) {
+      .titlebar-center {
+        font-size: 11px;
       }
-      .contact-grid {
-        grid-template-columns: 1fr;
+      .tb-btn span.hide-sm {
+        display: none;
+      }
+      .sidebar {
+        position: fixed;
+        top: 34px;
+        bottom: 22px;
+        left: 48px;
+        z-index: 25;
+        box-shadow: 6px 0 24px rgba(0, 0, 0, 0.6);
+      }
+      .sidebar.collapsed {
+        display: none;
+      }
+      .drawer-backdrop.open {
+        display: block;
+      }
+      .ln {
+        width: 36px;
+        min-width: 36px;
+        padding-right: 8px;
+        font-size: 11px;
+      }
+      .editor-viewport {
+        font-size: 12.5px;
+      }
+      .ide-form-wrap {
+        margin: 10px 12px 10px 36px;
+      }
+      .status-hide-sm {
+        display: none;
       }
     }
 
-    /* Clean A4 PDF Print Styles */
+    /* Clean Print / PDF CV Mode */
+    .print-cv {
+      display: none;
+    }
+
     @media print {
-      body {
+      html, body {
+        height: auto;
+        overflow: visible;
         background: #ffffff;
         color: #111827;
-        padding: 0;
       }
-      header, section, .skill-box {
-        background: #ffffff;
-        border: 1px solid #d1d5db;
-        color: #111827;
-        box-shadow: none;
-      }
-      .hero-actions, .projects-filter, .project-actions, .qr-modal, #contact, footer {
+      .ide-shell {
         display: none !important;
       }
-      h2, .hero-info .role, .item-title a {
-        color: #0369a1;
+      .print-cv {
+        display: block !important;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: var(--font-ui);
+        color: #111827;
+        line-height: 1.5;
       }
-      .summary, .item p, .item ul, .tag {
+      .print-cv h1 {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      .print-cv .p-role {
+        color: #0369a1;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .print-cv .p-meta {
+        font-size: 12px;
+        color: #374151;
+        margin-bottom: 16px;
+      }
+      .print-cv h2 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #0369a1;
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 4px;
+        margin: 14px 0 8px;
+      }
+      .print-cv p, .print-cv li {
+        font-size: 12.5px;
         color: #1f2937;
-        background: #f3f4f6;
+      }
+      .print-cv ul {
+        padding-left: 18px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <div class="hero-info">
-        <h1>Tahaur Nazrul Islam Khan</h1>
-        <div class="role">Software Developer (Java / Kotlin / C#) &amp; Manual QA Engineer</div>
-        <div class="meta-row">
-          <span>📍 Mumbai, Maharashtra, India</span>
-          <span>📞 <a href="tel:+919326964930">+91 93269 64930</a></span>
-          <span>✉️ <a href="mailto:xtahaur@gmail.com">xtahaur@gmail.com</a></span>
-          <span>💻 <a href="https://github.com/tahaurkhan" target="_blank" rel="noopener">github.com/tahaurkhan</a></span>
-        </div>
+  <div class="ide-shell">
+    <!-- Title Bar -->
+    <header class="titlebar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-max"></span>
       </div>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Send Direct Message</a>
-        <a href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20visited%20your%20CV%20website." target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp DM</a>
-        <button onclick="window.print()" class="btn btn-outline">Save PDF CV</button>
+      <div class="titlebar-center" id="titlebarText">README.md — tahaur-portfolio — Visual Studio Code</div>
+      <div class="titlebar-actions">
+        <button type="button" class="tb-btn" id="btnPrintCv" title="Save / Print PDF CV">PDF CV</button>
+        <button type="button" class="tb-btn" id="btnToggleTermTop" title="Toggle Terminal (`)">Terminal</button>
       </div>
     </header>
 
-    <!-- Summary -->
-    <section>
-      <h2>Profile</h2>
-      <p class="summary">
-        Bachelor of Computer Applications (BCA) graduate pursuing a Master of Computer Applications (MCA), with hands-on experience building native Android apps, cross-platform desktop utilities, and performing structured manual Quality Assurance (QA) testing. Skilled in Java, Kotlin, C#, SQL, and bug reporting across Linux and Android environments.
-      </p>
-    </section>
-
-    <!-- Technical Skills -->
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h3>Languages</h3>
-          <div class="tags">
-            <span class="tag">Java (17 / 21 / 25)</span>
-            <span class="tag">Kotlin</span>
-            <span class="tag">C#</span>
-            <span class="tag">Python</span>
-            <span class="tag">SQL</span>
-            <span class="tag">HTML / CSS</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3>Android &amp; Desktop UI</h3>
-          <div class="tags">
-            <span class="tag">Jetpack Compose</span>
-            <span class="tag">Jetpack Glance</span>
-            <span class="tag">OpenGL ES 3.0</span>
-            <span class="tag">JavaFX</span>
-            <span class="tag">Avalonia UI</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3>Databases, Tools &amp; QA</h3>
-          <div class="tags">
-            <span class="tag">SQLite &amp; Room DB</span>
-            <span class="tag">Gradle &amp; Maven</span>
-            <span class="tag">Git &amp; GitHub</span>
-            <span class="tag">Linux &amp; ADB</span>
-            <span class="tag">Manual QA &amp; Bug Reporting</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- My Projects -->
-    <section id="my-projects">
-      <div class="section-head">
-        <h2>My Projects</h2>
-        <div class="projects-filter" role="tablist" aria-label="Filter projects by platform">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="android">Android (APK)</button>
-          <button type="button" class="filter-btn" data-filter="desktop">Desktop</button>
-          <button type="button" class="filter-btn" data-filter="web">Web / UI</button>
-        </div>
-      </div>
-
-      <div class="item" data-category="desktop" data-repo="SMART-FILE-DUPLICATE-DETECTOR">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR" target="_blank" rel="noopener">Smart File Duplicate Detector (HashClean)</a>
-            <span class="badge badge-desktop">Desktop App</span>
-          </div>
-          <div class="item-sub">Java 25 • JavaFX • SQLite • Maven</div>
-        </div>
-        <ul>
-          <li>Cross-platform desktop utility that detects duplicate files accurately using SHA-256 and MD5 cryptographic hashing with SQLite caching.</li>
-          <li>Packaged native Linux (<code>.deb</code>), Windows (<code>.exe</code>), and runnable <code>.jar</code> builds via automated GitHub Releases.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases/download/v1.0.3/Smart.Duplicate.Detector-1.0.1.exe" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download .EXE (Windows)</a>
-          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases/download/v1.0.3/smart-duplicate-detector_1.0.1_amd64.deb" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Download .DEB (Linux)</a>
-          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases/download/v1.0.4/PR_1_FILE_DUPE-1.0-SNAPSHOT.jar" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Download .JAR (v1.0.4)</a>
-          <a href="https://github.com/tahaurkhan/SMART-FILE-DUPLICATE-DETECTOR/releases" class="btn btn-outline btn-sm" target="_blank" rel="noopener">All Releases</a>
-        </div>
-      </div>
-
-      <div class="item" data-category="android" data-repo="" data-apk-url="">
-        <div class="item-header">
-          <div class="item-title">
-            <span>Doomsday Clock &amp; Cyber Wallpapers</span>
-            <span class="badge badge-android">Android APK</span>
-          </div>
-          <div class="item-sub">Kotlin • Jetpack Compose • Jetpack Glance • AdMob</div>
-        </div>
-        <ul>
-          <li>Native Android application and home-screen widget featuring optimized cyber wallpapers and live countdown displays.</li>
-          <li>Integrated Google AdMob monetization and built signed release artifacts (AAB/APK).</li>
-        </ul>
-        <div class="project-actions">
-          <button type="button" class="btn btn-primary btn-sm js-apk-download btn-disabled" title="Attach APK release URL to enable direct download">APK Coming Soon</button>
-          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="Doomsday Clock &amp; Cyber Wallpapers" data-apk-url="">QR Code (Install on Phone)</button>
-        </div>
-      </div>
-
-      <div class="item" data-category="android" data-repo="voxelCubeLauncher" data-apk-url="">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/voxelCubeLauncher" target="_blank" rel="noopener">VoxelCubeLauncher</a>
-            <span class="badge badge-android">Android APK</span>
-          </div>
-          <div class="item-sub">Kotlin • OpenGL ES 3.0 • Jetpack Compose • Room</div>
-        </div>
-        <ul>
-          <li>Lightweight 3D voxel Android home-screen launcher featuring interactive app cubes, multi-block widgets, and custom OpenGL ES 3.0 rendering.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/voxelCubeLauncher/releases" class="btn btn-primary btn-sm js-apk-download" target="_blank" rel="noopener">APK Releases</a>
-          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="VoxelCubeLauncher" data-apk-url="">QR Code (Install on Phone)</button>
-          <a href="https://github.com/tahaurkhan/voxelCubeLauncher" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
-
-      <div class="item" data-category="desktop" data-repo="File_nexux">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/File_nexux" target="_blank" rel="noopener">FileNexus — Desktop File Indexer</a>
-            <span class="badge badge-desktop">Desktop App</span>
-          </div>
-          <div class="item-sub">C# • Avalonia UI • SQLite</div>
-        </div>
-        <ul>
-          <li>High-performance, local-first, privacy-focused desktop file indexing and management engine categorized by extension and MIME metadata.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/File_nexux/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download Source (.ZIP)</a>
-          <a href="https://github.com/tahaurkhan/File_nexux/releases" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Releases</a>
-          <a href="https://github.com/tahaurkhan/File_nexux" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
-
-      <div class="item" data-category="android" data-repo="WALL-SPACE-UI" data-apk-url="">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/WALL-SPACE-UI" target="_blank" rel="noopener">WALL-SPACE-UI</a>
-            <span class="badge badge-android">Android APK</span>
-          </div>
-          <div class="item-sub">Kotlin • Android • Gradle</div>
-        </div>
-        <ul>
-          <li>Native Android wallpaper UI project built in Kotlin with modern Material layout and resource management.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/WALL-SPACE-UI/releases" class="btn btn-primary btn-sm js-apk-download" target="_blank" rel="noopener">APK Releases</a>
-          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="WALL-SPACE-UI" data-apk-url="">QR Code (Install on Phone)</button>
-          <a href="https://github.com/tahaurkhan/WALL-SPACE-UI" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
-
-      <div class="item" data-category="android" data-repo="THEME-MAPPING" data-apk-url="">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/THEME-MAPPING" target="_blank" rel="noopener">THEME-MAPPING</a>
-            <span class="badge badge-android">Android APK</span>
-          </div>
-          <div class="item-sub">Kotlin • Android • Gradle</div>
-        </div>
-        <ul>
-          <li>Android theming and color/asset mapping utility written in Kotlin for testing dynamic UI themes.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/THEME-MAPPING/releases" class="btn btn-primary btn-sm js-apk-download" target="_blank" rel="noopener">APK Releases</a>
-          <button type="button" class="btn btn-qr btn-sm js-qr-btn" data-project="THEME-MAPPING" data-apk-url="">QR Code (Install on Phone)</button>
-          <a href="https://github.com/tahaurkhan/THEME-MAPPING" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
-
-      <div class="item" data-category="web" data-repo="THEMEHOSTPOT">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/THEMEHOSTPOT" target="_blank" rel="noopener">THEMEHOSTPOT</a>
-            <span class="badge badge-web">Web / UI</span>
-          </div>
-          <div class="item-sub">HTML • CSS • Web</div>
-        </div>
-        <ul>
-          <li>Web-based theme showcase and hotspot UI prototype hosted on GitHub.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/THEMEHOSTPOT/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download Source (.ZIP)</a>
-          <a href="https://github.com/tahaurkhan/THEMEHOSTPOT" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
-
-      <div class="item" data-category="web" data-repo="dupelicte-file-dedector">
-        <div class="item-header">
-          <div class="item-title">
-            <a href="https://github.com/tahaurkhan/dupelicte-file-dedector" target="_blank" rel="noopener">Duplicate File Detector (Web Prototype)</a>
-            <span class="badge badge-web">Web / UI</span>
-          </div>
-          <div class="item-sub">TypeScript • Vite • Web</div>
-        </div>
-        <ul>
-          <li>TypeScript &amp; Vite web prototype exploring browser-based duplicate file detection workflows.</li>
-        </ul>
-        <div class="project-actions">
-          <a href="https://github.com/tahaurkhan/dupelicte-file-dedector/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download Source (.ZIP)</a>
-          <a href="https://github.com/tahaurkhan/dupelicte-file-dedector" class="btn btn-outline btn-sm" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Certifications -->
-    <section>
-      <h2>Experience &amp; Simulations</h2>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">Manual QA &amp; Crowdtesting Contributor</div>
-          <div class="item-sub">uTest • Testlio • Open Source</div>
-        </div>
-        <ul>
-          <li>Execute functional, UI, and regression test cases across Android and Linux environments, filing reproducible bug reports with logs and screen recordings.</li>
-          <li>Completed structured QA workflow and bug evaluation for AIVOA.AI and open-source desktop software builds.</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">Tata iQ — GenAI Powered Data Analytics Simulation</div>
-          <div class="item-sub">Forage Virtual Experience • Aug 2026</div>
-        </div>
-        <ul>
-          <li>Performed exploratory data analysis, credit delinquency risk profiling, and AI-assisted collections strategy modeling.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section>
-      <h2>Education</h2>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">Master of Computer Applications (MCA) — Pursuing</div>
-          <div class="item-sub">2026 – Present</div>
-        </div>
-        <p>Registered with UGC DEB &amp; Academic Bank of Credits (ABC) following CET qualification.</p>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">Bachelor of Computer Applications (BCA)</div>
-          <div class="item-sub">Yashwantrao Chavan Maharashtra Open University • 2026</div>
-        </div>
-        <p>Completed core coursework in Object-Oriented Programming, Database Management Systems, Data Structures, and Software Engineering.</p>
-      </div>
-    </section>
-
-    <!-- Contact & Direct Message -->
-    <section id="contact">
-      <h2>Contact &amp; Direct Message</h2>
-      <div class="contact-grid">
-        <div class="contact-cards">
-          <a href="tel:+919326964930" class="contact-card">
-            <small>Phone / Call</small>
-            <strong>+91 93269 64930</strong>
-          </a>
-          <a href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20saw%20your%20CV%20website." target="_blank" rel="noopener" class="contact-card">
-            <small>Instant Direct Message</small>
-            <strong>Chat on WhatsApp →</strong>
-          </a>
-          <a href="mailto:xtahaur@gmail.com" class="contact-card">
-            <small>Email Address</small>
-            <strong>xtahaur@gmail.com</strong>
-          </a>
-          <a href="https://github.com/tahaurkhan" target="_blank" rel="noopener" class="contact-card">
-            <small>GitHub Portfolio</small>
-            <strong>github.com/tahaurkhan</strong>
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Activity Bar -->
+      <nav class="activity-bar" aria-label="Activity Bar">
+        <div class="activity-group">
+          <button type="button" class="act-btn active" id="actExplorer" title="Explorer (Toggle Sidebar)" aria-label="Toggle Explorer">
+            <svg viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-open-file="projects/voxelCubeLauncher.md" title="Projects (projects/voxelCubeLauncher.md)" aria-label="Open Projects">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-open-file="skills.ts" title="Skills (skills.ts)" aria-label="Open Skills">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+          <a href="https://github.com/tahaurkhan" target="_blank" rel="noopener" class="act-btn" title="GitHub: github.com/tahaurkhan" aria-label="Open GitHub Profile">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           </a>
         </div>
+        <div class="activity-group">
+          <button type="button" class="act-btn" id="actTerminal" title="Toggle Bash Terminal" aria-label="Toggle Terminal">
+            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-open-file="contact.sh" title="Contact &amp; Direct Message (contact.sh)" aria-label="Open Contact">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </button>
+        </div>
+      </nav>
 
-        <form id="dmForm">
-          <!-- Optional: Paste a free access_key from https://web3forms.com below for silent form delivery -->
-          <input type="hidden" id="web3Key" value="" />
-          <input type="text" id="senderName" placeholder="Your Name" required />
-          <input type="email" id="senderEmail" placeholder="Your Email Address" required />
-          <input type="text" id="subject" placeholder="Subject (e.g., Job Opportunity / Project Inquiry)" required />
-          <textarea id="message" placeholder="Write your direct message here..." required></textarea>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send Mail / Message</button>
-            <span id="formStatus"></span>
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <!-- Sidebar Explorer -->
+      <aside class="sidebar" id="sidebar" aria-label="Explorer Sidebar">
+        <div class="sidebar-header">
+          <span>Explorer</span>
+        </div>
+        <div class="tree-section-title" id="treeToggle">
+          <span>▾</span>
+          <span>TAHAUR-PORTFOLIO</span>
+        </div>
+        <ul class="file-list" id="explorerList">
+          <li class="file-item active" data-file="README.md">
+            <span class="file-badge badge-md">MD</span>
+            <span>README.md</span>
+          </li>
+          <li class="file-item" data-file="skills.ts">
+            <span class="file-badge badge-ts">TS</span>
+            <span>skills.ts</span>
+          </li>
+          <li class="file-item" data-file="experience.yml">
+            <span class="file-badge badge-yml">YML</span>
+            <span>experience.yml</span>
+          </li>
+          <li class="file-item" data-file="contact.sh">
+            <span class="file-badge badge-sh">$_</span>
+            <span>contact.sh</span>
+          </li>
+          <li>
+            <div class="folder-row" id="projectsFolderToggle" aria-expanded="true">
+              <span id="projectsFolderArrow">▾</span>
+              <span>projects</span>
+            </div>
+            <ul class="folder-children" id="projectsFolderList">
+              <li class="file-item" data-file="projects/voxelCubeLauncher.md">
+                <span class="file-badge badge-apk">APK</span>
+                <span>voxelCubeLauncher.md</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="sidebar-meta">
+          <div><strong>Tahaur Nazrul Islam Khan</strong></div>
+          <div>Software Dev &amp; Manual QA</div>
+          <div>Mumbai, Maharashtra, IN</div>
+          <div style="margin-top:6px;">
+            <a href="mailto:x.tahaur@gmail.com">x.tahaur@gmail.com</a><br />
+            <a href="mailto:tahaur.3@gmail.com">tahaur.3@gmail.com</a><br />
+            <a href="tel:+919326964930">+91 93269 64930</a>
           </div>
-        </form>
-      </div>
-    </section>
+        </div>
+      </aside>
 
-    <footer>
-      © 2026 Tahaur Nazrul Islam Khan • Built &amp; hosted on GitHub Pages
+      <!-- Main Editor + Terminal Column -->
+      <div class="main-column">
+        <div class="tab-bar" id="tabBar" role="tablist"></div>
+        <div class="breadcrumbs" id="breadcrumbs">
+          <span>tahaur-portfolio</span>
+          <span class="sep">&rsaquo;</span>
+          <span id="breadcrumbFile">README.md</span>
+        </div>
+
+        <main class="editor-viewport" id="editorViewport">
+          <!-- 1. README.md -->
+          <article class="code-file active" data-file="README.md">
+            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="md-h"># Tahaur Nazrul Islam Khan</span></span></div>
+            <div class="code-line"><span class="ln">2</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">3</span><span class="lc"><span class="cmt">&gt; Software Developer (Java / Kotlin) &amp; Manual QA Engineer</span></span></div>
+            <div class="code-line"><span class="ln">4</span><span class="lc"><span class="cmt">&gt; Mumbai, Maharashtra, India • BCA (2026)</span></span></div>
+            <div class="code-line"><span class="ln">5</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">6</span><span class="lc"><span class="md-h">## Profile &amp; Engineering Philosophy</span></span></div>
+            <div class="code-line"><span class="ln">7</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">8</span><span class="lc">Bachelor of Computer Applications (<span class="md-b">BCA, 2026</span>) graduate building native Android apps,</span></div>
+            <div class="code-line"><span class="ln">9</span><span class="lc">cross-platform desktop utilities, and performing structured manual Quality Assurance (QA)</span></div>
+            <div class="code-line"><span class="ln">10</span><span class="lc">testing across Linux and Android environments.</span></div>
+            <div class="code-line"><span class="ln">11</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">12</span><span class="lc">- <span class="md-b">Systems-First Approach:</span> Local-first storage, SQLite WAL tuning, and zero-bloat UIs.</span></div>
+            <div class="code-line"><span class="ln">13</span><span class="lc">- <span class="md-b">QA &amp; Reliability Mindset:</span> Reproducible bug reports, regression suites, and ADB/logcat diagnostics.</span></div>
+            <div class="code-line"><span class="ln">14</span><span class="lc">- <span class="md-b">Shipped Artifacts:</span> Native Windows (<span class="str">.exe</span>), Linux (<span class="str">.deb</span>), JVM (<span class="str">.jar</span>), and Android (<span class="str">APK/AAB</span>).</span></div>
+            <div class="code-line"><span class="ln">15</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">16</span><span class="lc"><span class="md-h">## Quick Navigation</span></span></div>
+            <div class="code-line"><span class="ln">17</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">18</span><span class="lc">- <button type="button" class="inline-pill" data-open-file="projects/voxelCubeLauncher.md">open projects/voxelCubeLauncher.md</button> — VoxelCubeLauncher APK, screenshots &amp; QR install</span></div>
+            <div class="code-line"><span class="ln">19</span><span class="lc">- <button type="button" class="inline-pill" data-open-file="skills.ts">open skills.ts</button> — Languages, Android/OpenGL ES, and Systems/QA stack</span></div>
+            <div class="code-line"><span class="ln">20</span><span class="lc">- <button type="button" class="inline-pill" data-open-file="experience.yml">open experience.yml</button> — Education &amp; virtual simulations (Fresher)</span></div>
+            <div class="code-line"><span class="ln">21</span><span class="lc">- <button type="button" class="inline-pill" data-open-file="contact.sh">open contact.sh</button> — Direct Message form, WhatsApp, Email, Phone &amp; PDF CV</span></div>
+            <div class="code-line"><span class="ln">22</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">23</span><span class="lc"><span class="md-h">## Direct Links</span></span></div>
+            <div class="code-line"><span class="ln">24</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">25</span><span class="lc">- GitHub   : <a class="code-link" href="https://github.com/tahaurkhan" target="_blank" rel="noopener">https://github.com/tahaurkhan</a></span></div>
+            <div class="code-line"><span class="ln">26</span><span class="lc">- Email    : <a class="code-link" href="mailto:x.tahaur@gmail.com">x.tahaur@gmail.com</a> | <a class="code-link" href="mailto:tahaur.3@gmail.com">tahaur.3@gmail.com</a></span></div>
+            <div class="code-line"><span class="ln">27</span><span class="lc">- Phone    : <a class="code-link" href="tel:+919326964930">+91 93269 64930</a></span></div>
+            <div class="code-line"><span class="ln">28</span><span class="lc">- WhatsApp : <a class="code-link" href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20visited%20your%20CV%20website." target="_blank" rel="noopener">Chat on WhatsApp</a></span></div>
+            <div class="code-line"><span class="ln">29</span><span class="lc">- Resume   : <button type="button" class="inline-pill" onclick="window.print()">Save PDF CV</button></span></div>
+          </article>
+
+          <!-- 2. projects/voxelCubeLauncher.md -->
+          <article class="code-file" data-file="projects/voxelCubeLauncher.md">
+            <div class="project-page">
+              <div class="project-hero-head">
+                <div>
+                  <h1>VoxelCubeLauncher</h1>
+                  <p class="project-tagline">
+                    A lightweight, Minecraft-inspired <strong>3D Voxel Android Home Launcher</strong> built with Kotlin, OpenGL ES 3.0, and Jetpack Compose — with zero external game engines.
+                  </p>
+                </div>
+                <div class="project-badges">
+                  <span class="p-badge p-badge-ver" id="vclVersionBadge">v1.0.1</span>
+                  <span class="p-badge p-badge-count" id="vclInstallCount">Installed / Downloads: 1</span>
+                  <a class="btn-vscode-sec" href="https://github.com/tahaurkhan/voxelCubeLauncher" target="_blank" rel="noopener">GitHub Repo</a>
+                </div>
+              </div>
+
+              <div class="project-gallery">
+                <a class="project-img-card" href="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-hero.jpg" target="_blank" rel="noopener">
+                  <img src="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-hero.jpg" alt="VoxelCubeLauncher Hero Preview" loading="lazy" />
+                  <div class="project-img-cap">preview-hero.jpg — 3D Voxel Home Island &amp; App Cubes</div>
+                </a>
+                <a class="project-img-card" href="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-showcase.jpg" target="_blank" rel="noopener">
+                  <img src="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-showcase.jpg" alt="VoxelCubeLauncher Showcase" loading="lazy" />
+                  <div class="project-img-cap">preview-showcase.jpg — Cubic Widgets &amp; Diorama Mode</div>
+                </a>
+              </div>
+
+              <div class="project-install-box">
+                <div>
+                  <div class="install-title">Download &amp; Install on Android</div>
+                  <div class="install-meta">
+                    Package: <strong id="vclAssetName">app-release.apk</strong> (<span id="vclAssetSize">7.1 MB</span>) • Android 8.0+ (API 26+)<br />
+                    Install <code>app-release.apk</code> on your phone and optionally set <strong>VoxelCubeLauncher</strong> as your Default Home app in Settings.
+                  </div>
+                  <div class="install-actions">
+                    <a id="vclDownloadBtn" href="https://github.com/tahaurkhan/voxelCubeLauncher/releases/download/v1.0.1/app-release.apk" class="btn-apk" target="_blank" rel="noopener">Download app-release.apk</a>
+                    <a id="vclReleasesLink" href="https://github.com/tahaurkhan/voxelCubeLauncher/releases" class="btn-vscode-sec" target="_blank" rel="noopener">All Releases</a>
+                    <button type="button" class="btn-vscode-sec qr-mobile-toggle" id="vclQrToggle">Show QR Code</button>
+                  </div>
+                </div>
+                <div class="qr-install-card" id="vclQrCard">
+                  <div class="qr-white">
+                    <img id="vclQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=https%3A%2F%2Fgithub.com%2Ftahaurkhan%2FvoxelCubeLauncher%2Freleases%2Fdownload%2Fv1.0.1%2Fapp-release.apk" alt="QR code to install VoxelCubeLauncher APK on phone" />
+                  </div>
+                  <div class="qr-label">On laptop? Scan with your phone camera to install APK</div>
+                </div>
+              </div>
+
+              <div class="project-features">
+                <h2>What's Included (v1.0.0+)</h2>
+                <ul>
+                  <li><strong>1D X-Axis Track Camera &amp; First-Person Hand:</strong> Smooth swipe navigation with inertia, edge clamping, and walking-bob hand animation.</li>
+                  <li><strong>360° Orbit Diorama Mode:</strong> One-tap toggle to inspect and manage your floating voxel island from any angle.</li>
+                  <li><strong><code>1×1×1</code> App Cubes &amp; <code>WxHxD</code> Cubic Widgets:</strong>
+                    <ul>
+                      <li><strong>Battery / Torch</strong> (<code>1×1×1</code>)</li>
+                      <li><strong>Analog Clock</strong> (<code>1×1×1</code>) &amp; <strong>Digital Clock</strong> (<code>2×1×1</code>)</li>
+                      <li><strong>Jukebox</strong> (<code>2×1×1</code>) with selectable music player app (tap: Play/Pause, double-tap: Next, long-press: open app)</li>
+                      <li><strong>Search Slab</strong> (<code>3×1×1</code> &amp; <code>4×1×1</code>)</li>
+                      <li><strong>Weather Board</strong> (<code>2×2×1</code>) with live Open-Meteo weather and configurable city</li>
+                    </ul>
+                  </li>
+                  <li><strong>Face-Snapping Build Mode:</strong> Place, move, and break blocks with AABB raycasting, ghost previews, and Minecraft-style removal confirmation.</li>
+                  <li><strong>Themes &amp; Persistence:</strong> <code>Grass</code>, <code>Obsidian</code>, and <code>Oak</code> themes (plus System Auto), expandable baseplate width (<code>15–20</code>), Room DB, and Jetpack DataStore.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. skills.ts -->
+          <article class="code-file" data-file="skills.ts">
+            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt">// Core technical stack across Android, Desktop, Systems, and QA</span></span></div>
+            <div class="code-line"><span class="ln">2</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">3</span><span class="lc"><span class="kw">export interface</span> <span class="type">DeveloperSkills</span> {</span></div>
+            <div class="code-line"><span class="ln">4</span><span class="lc">  <span class="prop">languages</span>: <span class="type">string</span>[];</span></div>
+            <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="prop">androidAndGraphics</span>: <span class="type">string</span>[];</span></div>
+            <div class="code-line"><span class="ln">6</span><span class="lc">  <span class="prop">desktopAndUi</span>: <span class="type">string</span>[];</span></div>
+            <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="prop">systemsAndQa</span>: <span class="type">string</span>[];</span></div>
+            <div class="code-line"><span class="ln">8</span><span class="lc">}</span></div>
+            <div class="code-line"><span class="ln">9</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">10</span><span class="lc"><span class="kw">export const</span> <span class="prop">tahaurSkills</span>: <span class="type">DeveloperSkills</span> = {</span></div>
+            <div class="code-line"><span class="ln">11</span><span class="lc">  <span class="prop">languages</span>: [</span></div>
+            <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="str">"Java (17 / 21 / 25)"</span>,</span></div>
+            <div class="code-line"><span class="ln">13</span><span class="lc">    <span class="str">"Kotlin"</span>,</span></div>
+            <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="str">"Python"</span>,</span></div>
+            <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="str">"SQL"</span></span></div>
+            <div class="code-line"><span class="ln">16</span><span class="lc">  ],</span></div>
+            <div class="code-line"><span class="ln">17</span><span class="lc">  <span class="prop">androidAndGraphics</span>: [</span></div>
+            <div class="code-line"><span class="ln">18</span><span class="lc">    <span class="str">"Android SDK"</span>,</span></div>
+            <div class="code-line"><span class="ln">19</span><span class="lc">    <span class="str">"Jetpack Compose &amp; Glance"</span>,</span></div>
+            <div class="code-line"><span class="ln">20</span><span class="lc">    <span class="str">"OpenGL ES 3.0"</span>,</span></div>
+            <div class="code-line"><span class="ln">21</span><span class="lc">    <span class="str">"Room DB"</span>,</span></div>
+            <div class="code-line"><span class="ln">22</span><span class="lc">    <span class="str">"ADB &amp; Gradle"</span></span></div>
+            <div class="code-line"><span class="ln">23</span><span class="lc">  ],</span></div>
+            <div class="code-line"><span class="ln">24</span><span class="lc">  <span class="prop">desktopAndUi</span>: [</span></div>
+            <div class="code-line"><span class="ln">25</span><span class="lc">    <span class="str">"JavaFX"</span>,</span></div>
+            <div class="code-line"><span class="ln">26</span><span class="lc">    <span class="str">"HTML5 / CSS3"</span></span></div>
+            <div class="code-line"><span class="ln">27</span><span class="lc">  ],</span></div>
+            <div class="code-line"><span class="ln">28</span><span class="lc">  <span class="prop">systemsAndQa</span>: [</span></div>
+            <div class="code-line"><span class="ln">29</span><span class="lc">    <span class="str">"Linux Mint"</span>,</span></div>
+            <div class="code-line"><span class="ln">30</span><span class="lc">    <span class="str">"SQLite Tuning (WAL &amp; Indexing)"</span>,</span></div>
+            <div class="code-line"><span class="ln">31</span><span class="lc">    <span class="str">"Manual &amp; Exploratory QA"</span>,</span></div>
+            <div class="code-line"><span class="ln">32</span><span class="lc">    <span class="str">"Bug Reporting &amp; Regression Testing"</span>,</span></div>
+            <div class="code-line"><span class="ln">33</span><span class="lc">    <span class="str">"Git &amp; GitHub Actions"</span></span></div>
+            <div class="code-line"><span class="ln">34</span><span class="lc">  ]</span></div>
+            <div class="code-line"><span class="ln">35</span><span class="lc">};</span></div>
+          </article>
+
+          <!-- 4. experience.yml -->
+          <article class="code-file" data-file="experience.yml">
+            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt"># Education &amp; Virtual Simulations (Fresher — No formal work experience)</span></span></div>
+            <div class="code-line"><span class="ln">2</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">3</span><span class="lc"><span class="prop">status</span>: <span class="str">"Fresher — Seeking Entry-Level Software Developer / QA Roles"</span></span></div>
+            <div class="code-line"><span class="ln">4</span><span class="lc"><span class="prop">work_experience</span>: []</span></div>
+            <div class="code-line"><span class="ln">5</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">6</span><span class="lc"><span class="prop">education</span>:</span></div>
+            <div class="code-line"><span class="ln">7</span><span class="lc">  - <span class="prop">degree</span>: <span class="str">"Bachelor of Computer Applications (BCA)"</span></span></div>
+            <div class="code-line"><span class="ln">8</span><span class="lc">    <span class="prop">institution</span>: <span class="str">"Yashwantrao Chavan Maharashtra Open University"</span></span></div>
+            <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="prop">year</span>: <span class="num">2026</span></span></div>
+            <div class="code-line"><span class="ln">10</span><span class="lc">    <span class="prop">coursework</span>: [<span class="str">"OOP"</span>, <span class="str">"DBMS"</span>, <span class="str">"Data Structures"</span>, <span class="str">"Software Engineering"</span>]</span></div>
+            <div class="code-line"><span class="ln">11</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">12</span><span class="lc"><span class="prop">simulations_and_labs</span>:</span></div>
+            <div class="code-line"><span class="ln">13</span><span class="lc">  - <span class="prop">name</span>: <span class="str">"Tata iQ — GenAI Powered Data Analytics Simulation"</span></span></div>
+            <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="prop">provider</span>: <span class="str">"Forage Virtual Experience • Aug 2026"</span></span></div>
+            <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="prop">focus</span>: <span class="str">"Exploratory data analysis, credit delinquency risk profiling, AI-assisted collections modeling."</span></span></div>
+            <div class="code-line"><span class="ln">16</span><span class="lc">  - <span class="prop">name</span>: <span class="str">"Google Cloud GenAI Labs"</span></span></div>
+            <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="prop">focus</span>: <span class="str">"Applied generative AI workflows and prompt/evaluation experimentation."</span></span></div>
+          </article>
+
+          <!-- 5. contact.sh -->
+          <article class="code-file" data-file="contact.sh">
+            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt">#!/usr/bin/env bash</span></span></div>
+            <div class="code-line"><span class="ln">2</span><span class="lc"><span class="cmt"># Direct contact channels, CV export &amp; message dispatch</span></span></div>
+            <div class="code-line"><span class="ln">3</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">4</span><span class="lc"><span class="prop">NAME</span>=<span class="str">"Tahaur Nazrul Islam Khan"</span></span></div>
+            <div class="code-line"><span class="ln">5</span><span class="lc"><span class="prop">LOCATION</span>=<span class="str">"Mumbai, Maharashtra, India"</span></span></div>
+            <div class="code-line"><span class="ln">6</span><span class="lc"><span class="prop">PHONE</span>=<a class="code-link" href="tel:+919326964930">"+91 93269 64930"</a></span></div>
+            <div class="code-line"><span class="ln">7</span><span class="lc"><span class="prop">EMAIL</span>=<a class="code-link" href="mailto:x.tahaur@gmail.com">"x.tahaur@gmail.com"</a></span></div>
+            <div class="code-line"><span class="ln">8</span><span class="lc"><span class="prop">EMAIL_ALT</span>=<a class="code-link" href="mailto:tahaur.3@gmail.com">"tahaur.3@gmail.com"</a></span></div>
+            <div class="code-line"><span class="ln">9</span><span class="lc"><span class="prop">GITHUB</span>=<a class="code-link" href="https://github.com/tahaurkhan" target="_blank" rel="noopener">"https://github.com/tahaurkhan"</a></span></div>
+            <div class="code-line"><span class="ln">10</span><span class="lc"><span class="prop">WHATSAPP</span>=<a class="code-link" href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20saw%20your%20CV%20website." target="_blank" rel="noopener">"https://wa.me/919326964930"</a></span></div>
+            <div class="code-line"><span class="ln">11</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">12</span><span class="lc"><span class="fn">export_resume_pdf</span>() { <button type="button" class="inline-pill" onclick="window.print()">Run window.print() — Save PDF CV</button> }</span></div>
+            <div class="code-line"><span class="ln">13</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">14</span><span class="lc"><span class="cmt"># Interactive Direct Message (Web3Forms + mailto fallback)</span></span></div>
+
+            <div class="ide-form-wrap">
+              <div class="ide-form-title">
+                <strong>Send Direct Message</strong>
+                <span>POST https://api.web3forms.com/submit</span>
+              </div>
+              <form id="dmForm" class="ide-form">
+                <!-- Optional: Paste a free access_key from https://web3forms.com below for silent form delivery -->
+                <input type="hidden" id="web3Key" value="" />
+                <input type="text" id="senderName" class="ide-input" placeholder="Your Name" required />
+                <input type="email" id="senderEmail" class="ide-input" placeholder="Your Email Address" required />
+                <input type="text" id="subject" class="ide-input" placeholder="Subject (e.g., Job Opportunity / Project Inquiry)" required />
+                <textarea id="message" class="ide-textarea" placeholder="Write your direct message here..." required></textarea>
+                <div class="ide-form-actions">
+                  <button type="submit" class="btn-vscode">Send Mail / Message</button>
+                  <a href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20visited%20your%20CV%20website." target="_blank" rel="noopener" class="btn-vscode-sec">WhatsApp DM</a>
+                  <button type="button" class="btn-vscode-sec" onclick="window.print()">Save PDF CV</button>
+                  <span id="formStatus"></span>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <!-- Empty State when all tabs closed -->
+          <div class="empty-editor" id="emptyEditor">
+            <div style="font-size:15px; color:#cccccc; font-weight:600;">No editors open</div>
+            <div>Select a file from the Explorer or open one below:</div>
+            <div class="empty-shortcuts">
+              <button type="button" class="btn-vscode-sec" data-open-file="README.md">README.md</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="projects/voxelCubeLauncher.md">projects/voxelCubeLauncher.md</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="skills.ts">skills.ts</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="experience.yml">experience.yml</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="contact.sh">contact.sh</button>
+            </div>
+          </div>
+        </main>
+
+        <!-- Bottom Bash Terminal -->
+        <section class="terminal-panel" id="terminalPanel" aria-label="Integrated Terminal">
+          <div class="terminal-header">
+            <div class="terminal-tabs">
+              <span class="terminal-tab">TERMINAL</span>
+              <span class="terminal-sub">bash</span>
+            </div>
+            <div class="terminal-actions">
+              <button type="button" class="term-icon-btn" id="termClearBtn" title="Clear Terminal">Clear</button>
+              <button type="button" class="term-icon-btn" id="termCloseBtn" title="Close Terminal">&times;</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <div class="term-line term-out">Welcome to Tahaur's Portfolio Shell. Type <span style="color:#4ec9b0;">help</span> to list commands.</div>
+            <div id="termOutput"></div>
+            <div class="term-input-row">
+              <span class="term-prompt">tahaur@mumbai</span>:<span class="term-path">~/portfolio</span>$
+              <input type="text" id="termInput" class="term-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type 'help'..." />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="statusbar">
+      <div class="status-group">
+        <span class="status-item" title="Git Branch">main*</span>
+        <span class="status-item" id="statusProblems" title="Toggle Terminal">0 errors 0 warnings</span>
+      </div>
+      <div class="status-group">
+        <span class="status-item status-hide-sm" id="statusLang">Markdown</span>
+        <span class="status-item status-hide-sm">UTF-8</span>
+        <span class="status-item">Mumbai, IN</span>
+      </div>
     </footer>
   </div>
 
-  <!-- APK QR Code Modal -->
-  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
-    <div class="qr-dialog">
-      <h3 id="qrTitle">Install on Android</h3>
-      <p id="qrSubtitle">Scan this QR code with your phone camera to download the APK.</p>
-      <div id="qrBox" class="qr-box"></div>
-      <div id="qrNote" class="qr-note"></div>
-      <div class="qr-actions">
-        <a id="qrDownloadLink" href="#" class="btn btn-primary btn-sm" target="_blank" rel="noopener" style="display:none;">Download APK</a>
-        <button type="button" id="qrCloseBtn" class="btn btn-outline btn-sm">Close</button>
-      </div>
+  <!-- Clean Printable Resume Layout (used by window.print() / Save PDF CV) -->
+  <section class="print-cv" aria-hidden="true">
+    <h1>Tahaur Nazrul Islam Khan</h1>
+    <div class="p-role">Software Developer (Java / Kotlin) &amp; Manual QA Engineer</div>
+    <div class="p-meta">
+      Mumbai, Maharashtra, India • +91 93269 64930 • x.tahaur@gmail.com • tahaur.3@gmail.com • github.com/tahaurkhan
     </div>
-  </div>
+
+    <h2>Profile</h2>
+    <p>
+      Bachelor of Computer Applications (BCA, 2026) graduate building native Android apps, cross-platform desktop utilities, and performing structured manual Quality Assurance (QA) testing across Linux and Android environments.
+    </p>
+
+    <h2>Technical Skills</h2>
+    <p><strong>Languages:</strong> Java (17 / 21 / 25), Kotlin, Python, SQL</p>
+    <p><strong>Android &amp; Desktop UI:</strong> Android SDK, Jetpack Compose &amp; Glance, OpenGL ES 3.0, Room DB, ADB &amp; Gradle, JavaFX, HTML5 / CSS3</p>
+    <p><strong>Systems &amp; QA:</strong> Linux Mint, SQLite Tuning, Manual &amp; Exploratory QA, Bug Reporting, Git &amp; GitHub Actions</p>
+
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>Smart File Duplicate Detector (HashClean):</strong> Java 25, JavaFX, SQLite, Maven — SHA-256/MD5 duplicate detection with Windows (.exe), Linux (.deb), and .jar releases.</li>
+      <li><strong>Doomsday Countdown &amp; Cyber Wallpapers:</strong> Kotlin, Jetpack Compose, Jetpack Glance, AdMob — native Android app &amp; widget with signed AAB/APK artifacts.</li>
+      <li><strong>VoxelCubeLauncher:</strong> Kotlin, OpenGL ES 3.0, Jetpack Compose, Room — 3D voxel Android home-screen launcher.</li>
+    </ul>
+
+    <h2>Education &amp; Virtual Simulations</h2>
+    <ul>
+      <li><strong>Status:</strong> Fresher (seeking entry-level Software Developer / QA roles).</li>
+      <li><strong>Simulations &amp; Labs:</strong> Tata iQ GenAI Powered Data Analytics (Forage, Aug 2026); Google Cloud GenAI Labs.</li>
+      <li><strong>BCA (YCMOU, 2026)</strong>.</li>
+    </ul>
+  </section>
 
   <script>
-    // Project category filter
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        document.querySelectorAll("#my-projects .item").forEach((item) => {
-          const match = filter === "all" || item.dataset.category === filter;
-          item.classList.toggle("hidden", !match);
-        });
-      });
-    });
+    (function () {
+      const FILE_META = {
+        "README.md": { lang: "Markdown", badge: "MD", badgeClass: "badge-md", label: "README.md" },
+        "projects/voxelCubeLauncher.md": { lang: "Markdown Preview", badge: "APK", badgeClass: "badge-apk", label: "voxelCubeLauncher.md" },
+        "skills.ts": { lang: "TypeScript", badge: "TS", badgeClass: "badge-ts", label: "skills.ts" },
+        "experience.yml": { lang: "YAML", badge: "YML", badgeClass: "badge-yml", label: "experience.yml" },
+        "contact.sh": { lang: "Shell Script", badge: "$_", badgeClass: "badge-sh", label: "contact.sh" }
+      };
 
-    // QR Code Modal for Android APKs
-    const qrModal = document.getElementById("qrModal");
-    const qrTitle = document.getElementById("qrTitle");
-    const qrSubtitle = document.getElementById("qrSubtitle");
-    const qrBox = document.getElementById("qrBox");
-    const qrNote = document.getElementById("qrNote");
-    const qrDownloadLink = document.getElementById("qrDownloadLink");
+      let openTabs = ["README.md", "skills.ts", "experience.yml", "contact.sh", "projects/voxelCubeLauncher.md"];
+      let activeFile = "README.md";
 
-    function renderQrForUrl(url) {
-      qrBox.innerHTML = "";
-      if (typeof QRCode !== "undefined") {
-        new QRCode(qrBox, {
-          text: url,
-          width: 200,
-          height: 200,
-          colorDark: "#0f172a",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      } else {
-        const img = document.createElement("img");
-        img.alt = "APK Download QR Code";
-        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
-        qrBox.appendChild(img);
+      const sidebar = document.getElementById("sidebar");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const tabBar = document.getElementById("tabBar");
+      const titlebarText = document.getElementById("titlebarText");
+      const breadcrumbFile = document.getElementById("breadcrumbFile");
+      const statusLang = document.getElementById("statusLang");
+      const emptyEditor = document.getElementById("emptyEditor");
+      const terminalPanel = document.getElementById("terminalPanel");
+      const terminalBody = document.getElementById("terminalBody");
+      const termOutput = document.getElementById("termOutput");
+      const termInput = document.getElementById("termInput");
+      const actExplorer = document.getElementById("actExplorer");
+
+      function isMobile() {
+        return window.innerWidth <= 600;
       }
-    }
 
-    function openQrModal(projectName, apkUrl, repoName) {
-      qrTitle.textContent = `${projectName} — Install on Phone`;
-      if (apkUrl) {
-        qrSubtitle.textContent = "Scan this QR code with your Android camera to download and install the APK.";
-        qrBox.style.display = "inline-flex";
-        renderQrForUrl(apkUrl);
-        qrNote.textContent = apkUrl;
-        qrDownloadLink.href = apkUrl;
-        qrDownloadLink.textContent = "Download APK";
-        qrDownloadLink.style.display = "inline-flex";
-      } else {
-        const fallbackUrl = repoName
-          ? `https://github.com/tahaurkhan/${repoName}/releases`
-          : "https://github.com/tahaurkhan";
-        qrSubtitle.textContent = "No .apk asset is published on GitHub Releases yet. Scan to open the Releases page, or upload an .apk release to activate direct install.";
-        qrBox.style.display = "inline-flex";
-        renderQrForUrl(fallbackUrl);
-        qrNote.textContent = fallbackUrl;
-        qrDownloadLink.href = fallbackUrl;
-        qrDownloadLink.textContent = "Open Releases";
-        qrDownloadLink.style.display = "inline-flex";
-      }
-      qrModal.classList.add("open");
-    }
-
-    document.querySelectorAll(".js-qr-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".item");
-        const apkUrl = btn.dataset.apkUrl || (card ? card.dataset.apkUrl : "");
-        const repoName = card ? card.dataset.repo : "";
-        openQrModal(btn.dataset.project || "Android App", apkUrl, repoName);
-      });
-    });
-
-    document.getElementById("qrCloseBtn").addEventListener("click", () => {
-      qrModal.classList.remove("open");
-    });
-
-    qrModal.addEventListener("click", (e) => {
-      if (e.target === qrModal) qrModal.classList.remove("open");
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") qrModal.classList.remove("open");
-    });
-
-    // Auto-detect published APK assets from GitHub Releases
-    async function hydrateAndroidApkReleases() {
-      const androidCards = document.querySelectorAll('#my-projects .item[data-category="android"][data-repo]');
-      for (const card of androidCards) {
-        const repo = card.dataset.repo;
-        if (!repo) continue;
-        try {
-          const res = await fetch(`https://api.github.com/repos/tahaurkhan/${repo}/releases/latest`);
-          if (!res.ok) continue;
-          const release = await res.json();
-          const apkAsset = (release.assets || []).find((a) => a.name.toLowerCase().endsWith(".apk"));
-          if (!apkAsset) continue;
-
-          card.dataset.apkUrl = apkAsset.browser_download_url;
-          const dlBtn = card.querySelector(".js-apk-download");
-          if (dlBtn) {
-            dlBtn.href = apkAsset.browser_download_url;
-            dlBtn.textContent = `Download APK (${release.tag_name || "Latest"})`;
-            dlBtn.classList.remove("btn-disabled");
-          }
-          const qrBtn = card.querySelector(".js-qr-btn");
-          if (qrBtn) {
-            qrBtn.dataset.apkUrl = apkAsset.browser_download_url;
-          }
-        } catch (err) {
-          // Keep static fallback links if GitHub API is unavailable or rate-limited
+      function closeMobileDrawer() {
+        if (isMobile()) {
+          sidebar.classList.add("collapsed");
+          drawerBackdrop.classList.remove("open");
+          actExplorer.classList.remove("active");
         }
       }
-    }
-    hydrateAndroidApkReleases();
 
-    document.getElementById("dmForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const name = document.getElementById("senderName").value.trim();
-      const email = document.getElementById("senderEmail").value.trim();
-      const subject = document.getElementById("subject").value.trim();
-      const message = document.getElementById("message").value.trim();
-      const accessKey = document.getElementById("web3Key").value.trim();
-      const status = document.getElementById("formStatus");
+      if (isMobile()) {
+        sidebar.classList.add("collapsed");
+        actExplorer.classList.remove("active");
+      }
 
-      // If Web3Forms key is configured, send directly via API without leaving the page 
-      if (accessKey) {
-        status.textContent = "Sending...";
-        try {
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: accessKey,
-              name: name,
-              email: email,
-              subject: subject,
-              message: message
-            })
+      function toggleSidebar() {
+        const willOpen = sidebar.classList.contains("collapsed");
+        sidebar.classList.toggle("collapsed", !willOpen);
+        actExplorer.classList.toggle("active", willOpen);
+        if (isMobile()) {
+          drawerBackdrop.classList.toggle("open", willOpen);
+        }
+      }
+
+      actExplorer.addEventListener("click", toggleSidebar);
+      drawerBackdrop.addEventListener("click", closeMobileDrawer);
+
+      function renderTabs() {
+        tabBar.innerHTML = "";
+        openTabs.forEach((file) => {
+          const meta = FILE_META[file];
+          const tab = document.createElement("div");
+          tab.className = "tab" + (file === activeFile ? " active" : "");
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-selected", file === activeFile ? "true" : "false");
+
+          const badge = document.createElement("span");
+          badge.className = "file-badge " + meta.badgeClass;
+          badge.textContent = meta.badge;
+
+          const label = document.createElement("span");
+          label.textContent = meta.label || file;
+
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "tab-close";
+          closeBtn.innerHTML = "&times;";
+          closeBtn.title = "Close " + file;
+          closeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeTab(file);
           });
-          const data = await res.json();
-          if (data.success) {
-            status.textContent = "Message sent directly to Tahaur!";
-            e.target.reset();
-            return;
-          }
-        } catch (err) {
-          // Falls back to mailto below if offline
+
+          tab.appendChild(badge);
+          tab.appendChild(label);
+          tab.appendChild(closeBtn);
+          tab.addEventListener("click", () => openFile(file));
+          tabBar.appendChild(tab);
+        });
+      }
+
+      function openFile(file) {
+        if (!FILE_META[file]) return;
+        if (!openTabs.includes(file)) {
+          openTabs.push(file);
+        }
+        activeFile = file;
+
+        document.querySelectorAll(".code-file").forEach((el) => {
+          el.classList.toggle("active", el.dataset.file === file);
+        });
+        document.querySelectorAll("#explorerList .file-item").forEach((el) => {
+          el.classList.toggle("active", el.dataset.file === file);
+        });
+        emptyEditor.classList.remove("active");
+
+        titlebarText.textContent = `${file} — tahaur-portfolio — Visual Studio Code`;
+        breadcrumbFile.textContent = file;
+        statusLang.textContent = FILE_META[file].lang;
+        renderTabs();
+        closeMobileDrawer();
+      }
+
+      function closeTab(file) {
+        const idx = openTabs.indexOf(file);
+        if (idx === -1) return;
+        openTabs.splice(idx, 1);
+
+        if (openTabs.length === 0) {
+          activeFile = null;
+          document.querySelectorAll(".code-file").forEach((el) => el.classList.remove("active"));
+          document.querySelectorAll("#explorerList .file-item").forEach((el) => el.classList.remove("active"));
+          emptyEditor.classList.add("active");
+          titlebarText.textContent = "tahaur-portfolio — Visual Studio Code";
+          breadcrumbFile.textContent = "welcome";
+          statusLang.textContent = "Plain Text";
+          renderTabs();
+          return;
+        }
+
+        if (activeFile === file) {
+          const nextFile = openTabs[Math.max(0, idx - 1)];
+          openFile(nextFile);
+        } else {
+          renderTabs();
         }
       }
 
-      // Default instant email fallback (opens visitor's mail app pre-addressed to you)
-      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-      window.location.href = `mailto:x.tahaur@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = "Opening your email app to send...";
-    });
+      // Wire explorer items & quick-open buttons
+      document.querySelectorAll("#explorerList .file-item").forEach((item) => {
+        item.addEventListener("click", () => openFile(item.dataset.file));
+      });
+
+      document.querySelectorAll("[data-open-file]").forEach((btn) => {
+        btn.addEventListener("click", () => openFile(btn.dataset.openFile));
+      });
+
+      document.getElementById("treeToggle").addEventListener("click", () => {
+        const list = document.getElementById("explorerList");
+        list.style.display = list.style.display === "none" ? "block" : "none";
+      });
+
+      const projectsFolderList = document.getElementById("projectsFolderList");
+      const projectsFolderArrow = document.getElementById("projectsFolderArrow");
+      document.getElementById("projectsFolderToggle").addEventListener("click", () => {
+        const isCollapsed = projectsFolderList.classList.toggle("collapsed");
+        projectsFolderArrow.textContent = isCollapsed ? "▸" : "▾";
+      });
+
+      // VoxelCubeLauncher Release + Install Counter + QR
+      let githubDownloads = 1;
+      const localClicksKey = "fn_vcl_local_downloads";
+      function getLocalClicks() {
+        return parseInt(localStorage.getItem(localClicksKey) || "0", 10) || 0;
+      }
+      function updateInstallBadge() {
+        const el = document.getElementById("vclInstallCount");
+        if (!el) return;
+        const total = githubDownloads + getLocalClicks();
+        el.textContent = `Installed / Downloads: ${total}`;
+      }
+      updateInstallBadge();
+
+      document.getElementById("vclDownloadBtn").addEventListener("click", () => {
+        localStorage.setItem(localClicksKey, String(getLocalClicks() + 1));
+        updateInstallBadge();
+      });
+
+      document.getElementById("vclQrToggle").addEventListener("click", () => {
+        const card = document.getElementById("vclQrCard");
+        const btn = document.getElementById("vclQrToggle");
+        const shown = card.classList.toggle("show-mobile");
+        btn.textContent = shown ? "Hide QR Code" : "Show QR Code";
+      });
+
+      async function hydrateVoxelCubeRelease() {
+        try {
+          const res = await fetch("https://api.github.com/repos/tahaurkhan/voxelCubeLauncher/releases/latest");
+          if (!res.ok) return;
+          const rel = await res.json();
+          const apk = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".apk"));
+          if (!apk) return;
+
+          document.getElementById("vclVersionBadge").textContent = rel.tag_name || "v1.0.1";
+          document.getElementById("vclAssetName").textContent = apk.name;
+          if (apk.size) {
+            document.getElementById("vclAssetSize").textContent = (apk.size / (1024 * 1024)).toFixed(1) + " MB";
+          }
+          document.getElementById("vclDownloadBtn").href = apk.browser_download_url;
+          document.getElementById("vclDownloadBtn").textContent = `Download ${apk.name}`;
+          document.getElementById("vclQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(apk.browser_download_url)}`;
+          githubDownloads = typeof apk.download_count === "number" ? apk.download_count : githubDownloads;
+          updateInstallBadge();
+        } catch (err) {
+          // Keep default v1.0.1 metadata if offline or rate-limited
+        }
+      }
+      hydrateVoxelCubeRelease();
+
+      // Terminal toggle
+      function toggleTerminal(forceOpen) {
+        const hidden = terminalPanel.classList.contains("hidden");
+        const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : hidden;
+        terminalPanel.classList.toggle("hidden", !shouldOpen);
+        if (shouldOpen) termInput.focus();
+      }
+
+      document.getElementById("actTerminal").addEventListener("click", () => toggleTerminal());
+      document.getElementById("btnToggleTermTop").addEventListener("click", () => toggleTerminal());
+      document.getElementById("termCloseBtn").addEventListener("click", () => toggleTerminal(false));
+      document.getElementById("statusProblems").addEventListener("click", () => toggleTerminal());
+      document.getElementById("btnPrintCv").addEventListener("click", () => window.print());
+      document.getElementById("termClearBtn").addEventListener("click", () => {
+        termOutput.innerHTML = "";
+      });
+
+      terminalBody.addEventListener("click", () => termInput.focus());
+
+      // Terminal CLI
+      const cmdHistory = [];
+      let historyIdx = -1;
+
+      function appendTermLine(text, cls) {
+        const div = document.createElement("div");
+        div.className = "term-line " + (cls || "term-out");
+        div.textContent = text;
+        termOutput.appendChild(div);
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+      }
+
+      function runCommand(raw) {
+        const trimmed = raw.trim();
+        const echo = document.createElement("div");
+        echo.className = "term-line";
+        echo.innerHTML = `<span class="term-prompt">tahaur@mumbai</span>:<span class="term-path">~/portfolio</span>$ `;
+        echo.appendChild(document.createTextNode(trimmed));
+        termOutput.appendChild(echo);
+
+        if (!trimmed) {
+          terminalBody.scrollTop = terminalBody.scrollHeight;
+          return;
+        }
+
+        const parts = trimmed.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+        const arg = parts[1];
+
+        switch (cmd) {
+          case "help":
+            appendTermLine("Available commands:");
+            appendTermLine("  whoami      - Print developer profile & education");
+            appendTermLine("  projects    - Open projects.json & list repositories");
+            appendTermLine("  skills      - Open skills.ts & summarize stack");
+            appendTermLine("  experience  - Open experience.yml (QA, OSS & labs)");
+            appendTermLine("  contact     - Open contact.sh (DM form, WhatsApp, email)");
+            appendTermLine("  resume      - Open printable PDF CV dialog");
+            appendTermLine("  github      - Open https://github.com/tahaurkhan");
+            appendTermLine("  clear       - Clear terminal output");
+            break;
+          case "whoami":
+            appendTermLine("Tahaur Nazrul Islam Khan | Software Developer (Java/Kotlin) & Manual QA");
+            appendTermLine("Location : Mumbai, Maharashtra, India");
+            appendTermLine("Education: BCA (YCMOU, 2026)");
+            openFile("README.md");
+            break;
+          case "projects":
+            appendTermLine("Opening projects/voxelCubeLauncher.md...");
+            appendTermLine("  • VoxelCubeLauncher (Kotlin / OpenGL ES 3.0) [app-release.apk + QR]");
+            openFile("projects/voxelCubeLauncher.md");
+            break;
+          case "skills":
+            appendTermLine("Opening skills.ts...");
+            appendTermLine("  Languages : Java, Kotlin, Python, SQL");
+            appendTermLine("  Android   : Jetpack Compose & Glance, OpenGL ES 3.0, Room, ADB/Gradle");
+            appendTermLine("  Systems/QA: Linux Mint, SQLite tuning, Manual/Exploratory QA, Git/CI");
+            openFile("skills.ts");
+            break;
+          case "experience":
+            appendTermLine("Opening experience.yml...");
+            appendTermLine("  Status     : Fresher (No formal work experience)");
+            appendTermLine("  Education  : BCA (YCMOU, 2026)");
+            appendTermLine("  Simulations: Tata iQ GenAI (Forage), Google Cloud GenAI Labs");
+            openFile("experience.yml");
+            break;
+          case "contact":
+            appendTermLine("Opening contact.sh...");
+            appendTermLine("  Email   : x.tahaur@gmail.com | tahaur.3@gmail.com");
+            appendTermLine("  Phone   : +91 93269 64930");
+            appendTermLine("  WhatsApp: https://wa.me/919326964930");
+            openFile("contact.sh");
+            break;
+          case "resume":
+            appendTermLine("Launching PDF CV print dialog...");
+            window.print();
+            break;
+          case "github":
+            appendTermLine("Opening https://github.com/tahaurkhan ...");
+            window.open("https://github.com/tahaurkhan", "_blank", "noopener");
+            break;
+          case "open":
+          case "cat":
+            if (arg && FILE_META[arg]) {
+              appendTermLine("Opening " + arg + "...");
+              openFile(arg);
+            } else {
+              appendTermLine("Usage: open <README.md|projects/voxelCubeLauncher.md|skills.ts|experience.yml|contact.sh>", "term-err");
+            }
+            break;
+          case "ls":
+            appendTermLine("README.md  projects/  skills.ts  experience.yml  contact.sh");
+            break;
+          case "clear":
+            termOutput.innerHTML = "";
+            break;
+          default:
+            appendTermLine(`bash: ${cmd}: command not found. Type 'help' for available commands.`, "term-err");
+        }
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+      }
+
+      termInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const val = termInput.value;
+          if (val.trim()) {
+            cmdHistory.push(val);
+            historyIdx = cmdHistory.length;
+          }
+          termInput.value = "";
+          runCommand(val);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (historyIdx > 0) {
+            historyIdx--;
+            termInput.value = cmdHistory[historyIdx];
+          }
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (historyIdx < cmdHistory.length - 1) {
+            historyIdx++;
+            termInput.value = cmdHistory[historyIdx];
+          } else {
+            historyIdx = cmdHistory.length;
+            termInput.value = "";
+          }
+        }
+      });
+
+      // Contact form handler (Web3Forms + mailto fallback)
+      document.getElementById("dmForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const accessKey = document.getElementById("web3Key").value.trim();
+        const status = document.getElementById("formStatus");
+
+        if (accessKey) {
+          status.textContent = "Sending...";
+          try {
+            const res = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                access_key: accessKey,
+                name: name,
+                email: email,
+                subject: subject,
+                message: message
+              })
+            });
+            const data = await res.json();
+            if (data.success) {
+              status.textContent = "Message sent directly to Tahaur!";
+              e.target.reset();
+              return;
+            }
+          } catch (err) {
+            // Falls back to mailto below if offline
+          }
+        }
+
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        window.location.href = `mailto:x.tahaur@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = "Opening your email app to send...";
+      });
+
+      // Initialize tabs
+      renderTabs();
+    })();
   </script>
 </body>
 </html>

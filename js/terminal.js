@@ -73,7 +73,7 @@
         break;
       case "projects":
         appendTermLine("Opening projects/voxelCubeLauncher.md...");
-        appendTermLine("  • VoxelCubeLauncher (Kotlin / OpenGL ES 3.0) [app-release.apk + QR]");
+        appendTermLine("  • VoxelCubeLauncher (Kotlin / OpenGL ES 3.0) [VoxelCubeLauncher.apk + QR]");
         openFile("projects/voxelCubeLauncher.md");
         break;
       case "skills":

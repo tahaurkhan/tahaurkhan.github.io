@@ -1,4 +1,7 @@
 (function () {
+  const vclDownloadBtn = document.getElementById("vclDownloadBtn");
+  if (!vclDownloadBtn) return;
+
   // VoxelCubeLauncher Release + Install Counter + QR
   let githubDownloads = 1;
   const localClicksKey = "fn_vcl_local_downloads";

@@ -1,6 +1,9 @@
 (function () {
+  const dmForm = document.getElementById("dmForm");
+  if (!dmForm) return;
+
   // Contact form handler (Web3Forms + mailto fallback)
-  document.getElementById("dmForm").addEventListener("submit", async function (e) {
+  dmForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     const name = document.getElementById("senderName").value.trim();
     const email = document.getElementById("senderEmail").value.trim();

@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>README.md — tahaur-portfolio — Visual Studio Code</title>
+  <meta name="description" content="Tahaur Nazrul Islam Khan — Software Developer (Java/Kotlin) & Manual QA Portfolio." />
+  <meta property="og:title" content="README.md — tahaur-portfolio — Visual Studio Code" />
+  <meta property="og:description" content="Tahaur Nazrul Islam Khan — Software Developer (Java/Kotlin) & Manual QA Portfolio." />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/print.css" />
 </head>
-<body>
+<body data-active-file="README.md" data-base-path="">
   <div class="ide-shell">
     <!-- Title Bar -->
     <header class="titlebar">
@@ -148,175 +151,6 @@
             <div class="code-line"><span class="ln">27</span><span class="lc">- Phone    : <a class="code-link" href="tel:+919326964930">+91 93269 64930</a></span></div>
             <div class="code-line"><span class="ln">28</span><span class="lc">- WhatsApp : <a class="code-link" href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20visited%20your%20CV%20website." target="_blank" rel="noopener">Chat on WhatsApp</a></span></div>
             <div class="code-line"><span class="ln">29</span><span class="lc">- Resume   : <button type="button" class="inline-pill" onclick="window.print()">Save PDF CV</button></span></div>
-          </article>
-
-          <!-- 2. projects/voxelCubeLauncher.md -->
-          <article class="code-file" data-file="projects/voxelCubeLauncher.md">
-            <div class="project-page">
-              <div class="project-hero-head">
-                <div>
-                  <h1>VoxelCubeLauncher</h1>
-                  <p class="project-tagline">
-                    A lightweight, Minecraft-inspired <strong>3D Voxel Android Home Launcher</strong> built with Kotlin, OpenGL ES 3.0, and Jetpack Compose — with zero external game engines.
-                  </p>
-                </div>
-                <div class="project-badges">
-                  <span class="p-badge p-badge-ver" id="vclVersionBadge">v1.0.1</span>
-                  <span class="p-badge p-badge-count" id="vclInstallCount">Installed / Downloads: 1</span>
-                  <a class="btn-vscode-sec" href="https://github.com/tahaurkhan/voxelCubeLauncher" target="_blank" rel="noopener">GitHub Repo</a>
-                </div>
-              </div>
-
-              <div class="project-gallery">
-                <a class="project-img-card" href="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-hero.jpg" target="_blank" rel="noopener">
-                  <img src="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-hero.jpg" alt="VoxelCubeLauncher Hero Preview" loading="lazy" />
-                  <div class="project-img-cap">preview-hero.jpg — 3D Voxel Home Island &amp; App Cubes</div>
-                </a>
-                <a class="project-img-card" href="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-showcase.jpg" target="_blank" rel="noopener">
-                  <img src="https://raw.githubusercontent.com/tahaurkhan/voxelCubeLauncher/main/docs/images/preview-showcase.jpg" alt="VoxelCubeLauncher Showcase" loading="lazy" />
-                  <div class="project-img-cap">preview-showcase.jpg — Cubic Widgets &amp; Diorama Mode</div>
-                </a>
-              </div>
-
-              <div class="project-install-box">
-                <div>
-                  <div class="install-title">Download &amp; Install on Android</div>
-                  <div class="install-meta">
-                    Package: <strong id="vclAssetName">app-release.apk</strong> (<span id="vclAssetSize">7.1 MB</span>) • Android 8.0+ (API 26+)<br />
-                    Install <code>app-release.apk</code> on your phone and optionally set <strong>VoxelCubeLauncher</strong> as your Default Home app in Settings.
-                  </div>
-                  <div class="install-actions">
-                    <a id="vclDownloadBtn" href="https://github.com/tahaurkhan/voxelCubeLauncher/releases/download/v1.0.1/app-release.apk" class="btn-apk" target="_blank" rel="noopener">Download app-release.apk</a>
-                    <a id="vclReleasesLink" href="https://github.com/tahaurkhan/voxelCubeLauncher/releases" class="btn-vscode-sec" target="_blank" rel="noopener">All Releases</a>
-                    <button type="button" class="btn-vscode-sec qr-mobile-toggle" id="vclQrToggle">Show QR Code</button>
-                  </div>
-                </div>
-                <div class="qr-install-card" id="vclQrCard">
-                  <div class="qr-white">
-                    <img id="vclQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=https%3A%2F%2Fgithub.com%2Ftahaurkhan%2FvoxelCubeLauncher%2Freleases%2Fdownload%2Fv1.0.1%2Fapp-release.apk" alt="QR code to install VoxelCubeLauncher APK on phone" />
-                  </div>
-                  <div class="qr-label">On laptop? Scan with your phone camera to install APK</div>
-                </div>
-              </div>
-
-              <div class="project-features">
-                <h2>What's Included (v1.0.0+)</h2>
-                <ul>
-                  <li><strong>1D X-Axis Track Camera &amp; First-Person Hand:</strong> Smooth swipe navigation with inertia, edge clamping, and walking-bob hand animation.</li>
-                  <li><strong>360° Orbit Diorama Mode:</strong> One-tap toggle to inspect and manage your floating voxel island from any angle.</li>
-                  <li><strong><code>1×1×1</code> App Cubes &amp; <code>WxHxD</code> Cubic Widgets:</strong>
-                    <ul>
-                      <li><strong>Battery / Torch</strong> (<code>1×1×1</code>)</li>
-                      <li><strong>Analog Clock</strong> (<code>1×1×1</code>) &amp; <strong>Digital Clock</strong> (<code>2×1×1</code>)</li>
-                      <li><strong>Jukebox</strong> (<code>2×1×1</code>) with selectable music player app (tap: Play/Pause, double-tap: Next, long-press: open app)</li>
-                      <li><strong>Search Slab</strong> (<code>3×1×1</code> &amp; <code>4×1×1</code>)</li>
-                      <li><strong>Weather Board</strong> (<code>2×2×1</code>) with live Open-Meteo weather and configurable city</li>
-                    </ul>
-                  </li>
-                  <li><strong>Face-Snapping Build Mode:</strong> Place, move, and break blocks with AABB raycasting, ghost previews, and Minecraft-style removal confirmation.</li>
-                  <li><strong>Themes &amp; Persistence:</strong> <code>Grass</code>, <code>Obsidian</code>, and <code>Oak</code> themes (plus System Auto), expandable baseplate width (<code>15–20</code>), Room DB, and Jetpack DataStore.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. skills.ts -->
-          <article class="code-file" data-file="skills.ts">
-            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt">// Core technical stack across Android, Desktop, Systems, and QA</span></span></div>
-            <div class="code-line"><span class="ln">2</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">3</span><span class="lc"><span class="kw">export interface</span> <span class="type">DeveloperSkills</span> {</span></div>
-            <div class="code-line"><span class="ln">4</span><span class="lc">  <span class="prop">languages</span>: <span class="type">string</span>[];</span></div>
-            <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="prop">androidAndGraphics</span>: <span class="type">string</span>[];</span></div>
-            <div class="code-line"><span class="ln">6</span><span class="lc">  <span class="prop">desktopAndUi</span>: <span class="type">string</span>[];</span></div>
-            <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="prop">systemsAndQa</span>: <span class="type">string</span>[];</span></div>
-            <div class="code-line"><span class="ln">8</span><span class="lc">}</span></div>
-            <div class="code-line"><span class="ln">9</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">10</span><span class="lc"><span class="kw">export const</span> <span class="prop">tahaurSkills</span>: <span class="type">DeveloperSkills</span> = {</span></div>
-            <div class="code-line"><span class="ln">11</span><span class="lc">  <span class="prop">languages</span>: [</span></div>
-            <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="str">"Java (17 / 21 / 25)"</span>,</span></div>
-            <div class="code-line"><span class="ln">13</span><span class="lc">    <span class="str">"Kotlin"</span>,</span></div>
-            <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="str">"Python"</span>,</span></div>
-            <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="str">"SQL"</span></span></div>
-            <div class="code-line"><span class="ln">16</span><span class="lc">  ],</span></div>
-            <div class="code-line"><span class="ln">17</span><span class="lc">  <span class="prop">androidAndGraphics</span>: [</span></div>
-            <div class="code-line"><span class="ln">18</span><span class="lc">    <span class="str">"Android SDK"</span>,</span></div>
-            <div class="code-line"><span class="ln">19</span><span class="lc">    <span class="str">"Jetpack Compose &amp; Glance"</span>,</span></div>
-            <div class="code-line"><span class="ln">20</span><span class="lc">    <span class="str">"OpenGL ES 3.0"</span>,</span></div>
-            <div class="code-line"><span class="ln">21</span><span class="lc">    <span class="str">"Room DB"</span>,</span></div>
-            <div class="code-line"><span class="ln">22</span><span class="lc">    <span class="str">"ADB &amp; Gradle"</span></span></div>
-            <div class="code-line"><span class="ln">23</span><span class="lc">  ],</span></div>
-            <div class="code-line"><span class="ln">24</span><span class="lc">  <span class="prop">desktopAndUi</span>: [</span></div>
-            <div class="code-line"><span class="ln">25</span><span class="lc">    <span class="str">"JavaFX"</span>,</span></div>
-            <div class="code-line"><span class="ln">26</span><span class="lc">    <span class="str">"HTML5 / CSS3"</span></span></div>
-            <div class="code-line"><span class="ln">27</span><span class="lc">  ],</span></div>
-            <div class="code-line"><span class="ln">28</span><span class="lc">  <span class="prop">systemsAndQa</span>: [</span></div>
-            <div class="code-line"><span class="ln">29</span><span class="lc">    <span class="str">"Linux Mint"</span>,</span></div>
-            <div class="code-line"><span class="ln">30</span><span class="lc">    <span class="str">"SQLite Tuning (WAL &amp; Indexing)"</span>,</span></div>
-            <div class="code-line"><span class="ln">31</span><span class="lc">    <span class="str">"Manual &amp; Exploratory QA"</span>,</span></div>
-            <div class="code-line"><span class="ln">32</span><span class="lc">    <span class="str">"Bug Reporting &amp; Regression Testing"</span>,</span></div>
-            <div class="code-line"><span class="ln">33</span><span class="lc">    <span class="str">"Git &amp; GitHub Actions"</span></span></div>
-            <div class="code-line"><span class="ln">34</span><span class="lc">  ]</span></div>
-            <div class="code-line"><span class="ln">35</span><span class="lc">};</span></div>
-          </article>
-
-          <!-- 4. experience.yml -->
-          <article class="code-file" data-file="experience.yml">
-            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt"># Education &amp; Virtual Simulations (Fresher — No formal work experience)</span></span></div>
-            <div class="code-line"><span class="ln">2</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">3</span><span class="lc"><span class="prop">status</span>: <span class="str">"Fresher — Seeking Entry-Level Software Developer / QA Roles"</span></span></div>
-            <div class="code-line"><span class="ln">4</span><span class="lc"><span class="prop">work_experience</span>: []</span></div>
-            <div class="code-line"><span class="ln">5</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">6</span><span class="lc"><span class="prop">education</span>:</span></div>
-            <div class="code-line"><span class="ln">7</span><span class="lc">  - <span class="prop">degree</span>: <span class="str">"Bachelor of Computer Applications (BCA)"</span></span></div>
-            <div class="code-line"><span class="ln">8</span><span class="lc">    <span class="prop">institution</span>: <span class="str">"Yashwantrao Chavan Maharashtra Open University"</span></span></div>
-            <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="prop">year</span>: <span class="num">2026</span></span></div>
-            <div class="code-line"><span class="ln">10</span><span class="lc">    <span class="prop">coursework</span>: [<span class="str">"OOP"</span>, <span class="str">"DBMS"</span>, <span class="str">"Data Structures"</span>, <span class="str">"Software Engineering"</span>]</span></div>
-            <div class="code-line"><span class="ln">11</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">12</span><span class="lc"><span class="prop">simulations_and_labs</span>:</span></div>
-            <div class="code-line"><span class="ln">13</span><span class="lc">  - <span class="prop">name</span>: <span class="str">"Tata iQ — GenAI Powered Data Analytics Simulation"</span></span></div>
-            <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="prop">provider</span>: <span class="str">"Forage Virtual Experience • Aug 2026"</span></span></div>
-            <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="prop">focus</span>: <span class="str">"Exploratory data analysis, credit delinquency risk profiling, AI-assisted collections modeling."</span></span></div>
-            <div class="code-line"><span class="ln">16</span><span class="lc">  - <span class="prop">name</span>: <span class="str">"Google Cloud GenAI Labs"</span></span></div>
-            <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="prop">focus</span>: <span class="str">"Applied generative AI workflows and prompt/evaluation experimentation."</span></span></div>
-          </article>
-
-          <!-- 5. contact.sh -->
-          <article class="code-file" data-file="contact.sh">
-            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt">#!/usr/bin/env bash</span></span></div>
-            <div class="code-line"><span class="ln">2</span><span class="lc"><span class="cmt"># Direct contact channels, CV export &amp; message dispatch</span></span></div>
-            <div class="code-line"><span class="ln">3</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">4</span><span class="lc"><span class="prop">NAME</span>=<span class="str">"Tahaur Nazrul Islam Khan"</span></span></div>
-            <div class="code-line"><span class="ln">5</span><span class="lc"><span class="prop">LOCATION</span>=<span class="str">"Mumbai, Maharashtra, India"</span></span></div>
-            <div class="code-line"><span class="ln">6</span><span class="lc"><span class="prop">PHONE</span>=<a class="code-link" href="tel:+919326964930">"+91 93269 64930"</a></span></div>
-            <div class="code-line"><span class="ln">7</span><span class="lc"><span class="prop">EMAIL</span>=<a class="code-link" href="mailto:x.tahaur@gmail.com">"x.tahaur@gmail.com"</a></span></div>
-            <div class="code-line"><span class="ln">8</span><span class="lc"><span class="prop">EMAIL_ALT</span>=<a class="code-link" href="mailto:tahaur.3@gmail.com">"tahaur.3@gmail.com"</a></span></div>
-            <div class="code-line"><span class="ln">9</span><span class="lc"><span class="prop">GITHUB</span>=<a class="code-link" href="https://github.com/tahaurkhan" target="_blank" rel="noopener">"https://github.com/tahaurkhan"</a></span></div>
-            <div class="code-line"><span class="ln">10</span><span class="lc"><span class="prop">WHATSAPP</span>=<a class="code-link" href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20saw%20your%20CV%20website." target="_blank" rel="noopener">"https://wa.me/919326964930"</a></span></div>
-            <div class="code-line"><span class="ln">11</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">12</span><span class="lc"><span class="fn">export_resume_pdf</span>() { <button type="button" class="inline-pill" onclick="window.print()">Run window.print() — Save PDF CV</button> }</span></div>
-            <div class="code-line"><span class="ln">13</span><span class="lc"></span></div>
-            <div class="code-line"><span class="ln">14</span><span class="lc"><span class="cmt"># Interactive Direct Message (Web3Forms + mailto fallback)</span></span></div>
-
-            <div class="ide-form-wrap">
-              <div class="ide-form-title">
-                <strong>Send Direct Message</strong>
-                <span>POST https://api.web3forms.com/submit</span>
-              </div>
-              <form id="dmForm" class="ide-form">
-                <!-- Optional: Paste a free access_key from https://web3forms.com below for silent form delivery -->
-                <input type="hidden" id="web3Key" value="" />
-                <input type="text" id="senderName" class="ide-input" placeholder="Your Name" required />
-                <input type="email" id="senderEmail" class="ide-input" placeholder="Your Email Address" required />
-                <input type="text" id="subject" class="ide-input" placeholder="Subject (e.g., Job Opportunity / Project Inquiry)" required />
-                <textarea id="message" class="ide-textarea" placeholder="Write your direct message here..." required></textarea>
-                <div class="ide-form-actions">
-                  <button type="submit" class="btn-vscode">Send Mail / Message</button>
-                  <a href="https://wa.me/919326964930?text=Hi%20Tahaur%2C%20I%20visited%20your%20CV%20website." target="_blank" rel="noopener" class="btn-vscode-sec">WhatsApp DM</a>
-                  <button type="button" class="btn-vscode-sec" onclick="window.print()">Save PDF CV</button>
-                  <span id="formStatus"></span>
-                </div>
-              </form>
-            </div>
           </article>
 
           <!-- Empty State when all tabs closed -->

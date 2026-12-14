@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>experience.yml — tahaur-portfolio — Visual Studio Code</title>
+  <meta name="description" content="Education, BCA (YCMOU 2026), Tata iQ GenAI & Google Cloud GenAI virtual labs." />
+  <meta property="og:title" content="experience.yml — tahaur-portfolio — Visual Studio Code" />
+  <meta property="og:description" content="Education, BCA (YCMOU 2026), Tata iQ GenAI & Google Cloud GenAI virtual labs." />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body data-active-file="experience.yml" data-base-path="">
+  <div class="ide-shell">
+    <!-- Title Bar -->
+    <header class="titlebar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-max"></span>
+      </div>
+      <div class="titlebar-center" id="titlebarText">experience.yml — tahaur-portfolio — Visual Studio Code</div>
+      <div class="titlebar-actions">
+        <button type="button" class="tb-btn" id="btnPrintCv" title="Save / Print PDF CV">PDF CV</button>
+        <button type="button" class="tb-btn" id="btnToggleTermTop" title="Toggle Terminal (`)">Terminal</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Activity Bar -->
+      <nav class="activity-bar" aria-label="Activity Bar">
+        <div class="activity-group">
+          <button type="button" class="act-btn active" id="actExplorer" title="Explorer (Toggle Sidebar)" aria-label="Toggle Explorer">
+            <svg viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-open-file="projects/voxelCubeLauncher.md" title="Projects (projects/voxelCubeLauncher.md)" aria-label="Open Projects">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-open-file="skills.ts" title="Skills (skills.ts)" aria-label="Open Skills">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+          <a href="https://github.com/tahaurkhan" target="_blank" rel="noopener" class="act-btn" title="GitHub: github.com/tahaurkhan" aria-label="Open GitHub Profile">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+        <div class="activity-group">
+          <button type="button" class="act-btn" id="actTerminal" title="Toggle Bash Terminal" aria-label="Toggle Terminal">
+            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-open-file="contact.sh" title="Contact &amp; Direct Message (contact.sh)" aria-label="Open Contact">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <!-- Sidebar Explorer -->
+      <aside class="sidebar" id="sidebar" aria-label="Explorer Sidebar">
+        <div class="sidebar-header">
+          <span>Explorer</span>
+        </div>
+        <div class="tree-section-title" id="treeToggle">
+          <span>▾</span>
+          <span>TAHAUR-PORTFOLIO</span>
+        </div>
+        <ul class="file-list" id="explorerList">
+          <li class="file-item" data-file="README.md">
+            <span class="file-badge badge-md">MD</span>
+            <span>README.md</span>
+          </li>
+          <li class="file-item" data-file="skills.ts">
+            <span class="file-badge badge-ts">TS</span>
+            <span>skills.ts</span>
+          </li>
+          <li class="file-item active" data-file="experience.yml">
+            <span class="file-badge badge-yml">YML</span>
+            <span>experience.yml</span>
+          </li>
+          <li class="file-item" data-file="contact.sh">
+            <span class="file-badge badge-sh">$_</span>
+            <span>contact.sh</span>
+          </li>
+          <li>
+            <div class="folder-row" id="projectsFolderToggle" aria-expanded="true">
+              <span id="projectsFolderArrow">▾</span>
+              <span>projects</span>
+            </div>
+            <ul class="folder-children" id="projectsFolderList">
+              <li class="file-item" data-file="projects/voxelCubeLauncher.md">
+                <span class="file-badge badge-apk">APK</span>
+                <span>voxelCubeLauncher.md</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="sidebar-meta">
+          <div><strong>Tahaur Nazrul Islam Khan</strong></div>
+          <div>Software Dev &amp; Manual QA</div>
+          <div>Mumbai, Maharashtra, IN</div>
+          <div style="margin-top:6px;">
+            <a href="mailto:x.tahaur@gmail.com">x.tahaur@gmail.com</a><br />
+            <a href="mailto:tahaur.3@gmail.com">tahaur.3@gmail.com</a><br />
+            <a href="tel:+919326964930">+91 93269 64930</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Editor + Terminal Column -->
+      <div class="main-column">
+        <div class="tab-bar" id="tabBar" role="tablist"></div>
+        <div class="breadcrumbs" id="breadcrumbs">
+          <span>tahaur-portfolio</span>
+          <span class="sep">&rsaquo;</span>
+          <span id="breadcrumbFile">experience.yml</span>
+        </div>
+
+        <main class="editor-viewport" id="editorViewport">
+          <!-- 1. README.md -->
+          <article class="code-file active" data-file="experience.yml">
+            <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cmt"># Education &amp; Virtual Simulations (Fresher — No formal work experience)</span></span></div>
+            <div class="code-line"><span class="ln">2</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">3</span><span class="lc"><span class="prop">status</span>: <span class="str">"Fresher — Seeking Entry-Level Software Developer / QA Roles"</span></span></div>
+            <div class="code-line"><span class="ln">4</span><span class="lc"><span class="prop">work_experience</span>: []</span></div>
+            <div class="code-line"><span class="ln">5</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">6</span><span class="lc"><span class="prop">education</span>:</span></div>
+            <div class="code-line"><span class="ln">7</span><span class="lc">  - <span class="prop">degree</span>: <span class="str">"Bachelor of Computer Applications (BCA)"</span></span></div>
+            <div class="code-line"><span class="ln">8</span><span class="lc">    <span class="prop">institution</span>: <span class="str">"Yashwantrao Chavan Maharashtra Open University"</span></span></div>
+            <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="prop">year</span>: <span class="num">2026</span></span></div>
+            <div class="code-line"><span class="ln">10</span><span class="lc">    <span class="prop">coursework</span>: [<span class="str">"OOP"</span>, <span class="str">"DBMS"</span>, <span class="str">"Data Structures"</span>, <span class="str">"Software Engineering"</span>]</span></div>
+            <div class="code-line"><span class="ln">11</span><span class="lc"></span></div>
+            <div class="code-line"><span class="ln">12</span><span class="lc"><span class="prop">simulations_and_labs</span>:</span></div>
+            <div class="code-line"><span class="ln">13</span><span class="lc">  - <span class="prop">name</span>: <span class="str">"Tata iQ — GenAI Powered Data Analytics Simulation"</span></span></div>
+            <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="prop">provider</span>: <span class="str">"Forage Virtual Experience • Aug 2026"</span></span></div>
+            <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="prop">focus</span>: <span class="str">"Exploratory data analysis, credit delinquency risk profiling, AI-assisted collections modeling."</span></span></div>
+            <div class="code-line"><span class="ln">16</span><span class="lc">  - <span class="prop">name</span>: <span class="str">"Google Cloud GenAI Labs"</span></span></div>
+            <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="prop">focus</span>: <span class="str">"Applied generative AI workflows and prompt/evaluation experimentation."</span></span></div>
+          </article>
+
+          <!-- Empty State when all tabs closed -->
+          <div class="empty-editor" id="emptyEditor">
+            <div style="font-size:15px; color:#cccccc; font-weight:600;">No editors open</div>
+            <div>Select a file from the Explorer or open one below:</div>
+            <div class="empty-shortcuts">
+              <button type="button" class="btn-vscode-sec" data-open-file="README.md">README.md</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="projects/voxelCubeLauncher.md">projects/voxelCubeLauncher.md</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="skills.ts">skills.ts</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="experience.yml">experience.yml</button>
+              <button type="button" class="btn-vscode-sec" data-open-file="contact.sh">contact.sh</button>
+            </div>
+          </div>
+        </main>
+
+        <!-- Bottom Bash Terminal -->
+        <section class="terminal-panel" id="terminalPanel" aria-label="Integrated Terminal">
+          <div class="terminal-header">
+            <div class="terminal-tabs">
+              <span class="terminal-tab">TERMINAL</span>
+              <span class="terminal-sub">bash</span>
+            </div>
+            <div class="terminal-actions">
+              <button type="button" class="term-icon-btn" id="termClearBtn" title="Clear Terminal">Clear</button>
+              <button type="button" class="term-icon-btn" id="termCloseBtn" title="Close Terminal">&times;</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <div class="term-line term-out">Welcome to Tahaur's Portfolio Shell. Type <span style="color:#4ec9b0;">help</span> to list commands.</div>
+            <div id="termOutput"></div>
+            <div class="term-input-row">
+              <span class="term-prompt">tahaur@mumbai</span>:<span class="term-path">~/portfolio</span>$
+              <input type="text" id="termInput" class="term-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type 'help'..." />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="statusbar">
+      <div class="status-group">
+        <span class="status-item" title="Git Branch">main*</span>
+        <span class="status-item" id="statusProblems" title="Toggle Terminal">0 errors 0 warnings</span>
+      </div>
+      <div class="status-group">
+        <span class="status-item status-hide-sm" id="statusLang">Markdown</span>
+        <span class="status-item status-hide-sm">UTF-8</span>
+        <span class="status-item">Mumbai, IN</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Clean Printable Resume Layout (used by window.print() / Save PDF CV) -->
+  <section class="print-cv" aria-hidden="true">
+    <h1>Tahaur Nazrul Islam Khan</h1>
+    <div class="p-role">Software Developer (Java / Kotlin) &amp; Manual QA Engineer</div>
+    <div class="p-meta">
+      Mumbai, Maharashtra, India • +91 93269 64930 • x.tahaur@gmail.com • tahaur.3@gmail.com • github.com/tahaurkhan
+    </div>
+
+    <h2>Profile</h2>
+    <p>
+      Bachelor of Computer Applications (BCA, 2026) graduate building native Android apps, cross-platform desktop utilities, and performing structured manual Quality Assurance (QA) testing across Linux and Android environments.
+    </p>
+
+    <h2>Technical Skills</h2>
+    <p><strong>Languages:</strong> Java (17 / 21 / 25), Kotlin, Python, SQL</p>
+    <p><strong>Android &amp; Desktop UI:</strong> Android SDK, Jetpack Compose &amp; Glance, OpenGL ES 3.0, Room DB, ADB &amp; Gradle, JavaFX, HTML5 / CSS3</p>
+    <p><strong>Systems &amp; QA:</strong> Linux Mint, SQLite Tuning, Manual &amp; Exploratory QA, Bug Reporting, Git &amp; GitHub Actions</p>
+
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>Smart File Duplicate Detector (HashClean):</strong> Java 25, JavaFX, SQLite, Maven — SHA-256/MD5 duplicate detection with Windows (.exe), Linux (.deb), and .jar releases.</li>
+      <li><strong>Doomsday Countdown &amp; Cyber Wallpapers:</strong> Kotlin, Jetpack Compose, Jetpack Glance, AdMob — native Android app &amp; widget with signed AAB/APK artifacts.</li>
+      <li><strong>VoxelCubeLauncher:</strong> Kotlin, OpenGL ES 3.0, Jetpack Compose, Room — 3D voxel Android home-screen launcher.</li>
+    </ul>
+
+    <h2>Education &amp; Virtual Simulations</h2>
+    <ul>
+      <li><strong>Status:</strong> Fresher (seeking entry-level Software Developer / QA roles).</li>
+      <li><strong>Simulations &amp; Labs:</strong> Tata iQ GenAI Powered Data Analytics (Forage, Aug 2026); Google Cloud GenAI Labs.</li>
+      <li><strong>BCA (YCMOU, 2026)</strong>.</li>
+    </ul>
+  </section>
+
+  <script src="js/editor.js"></script>
+  <script src="js/release.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

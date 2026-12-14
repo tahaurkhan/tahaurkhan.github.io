@@ -1,14 +1,83 @@
 (function () {
   const FILE_META = {
-    "README.md": { lang: "Markdown", badge: "MD", badgeClass: "badge-md", label: "README.md" },
-    "projects/voxelCubeLauncher.md": { lang: "Markdown Preview", badge: "APK", badgeClass: "badge-apk", label: "voxelCubeLauncher.md" },
-    "skills.ts": { lang: "TypeScript", badge: "TS", badgeClass: "badge-ts", label: "skills.ts" },
-    "experience.yml": { lang: "YAML", badge: "YML", badgeClass: "badge-yml", label: "experience.yml" },
-    "contact.sh": { lang: "Shell Script", badge: "$_", badgeClass: "badge-sh", label: "contact.sh" }
+    "README.md": {
+      lang: "Markdown",
+      badge: "MD",
+      badgeClass: "badge-md",
+      label: "README.md",
+      url: "index.html"
+    },
+    "projects/voxelCubeLauncher.md": {
+      lang: "Markdown Preview",
+      badge: "APK",
+      badgeClass: "badge-apk",
+      label: "voxelCubeLauncher.md",
+      url: "projects/voxelCubeLauncher.html"
+    },
+    "skills.ts": {
+      lang: "TypeScript",
+      badge: "TS",
+      badgeClass: "badge-ts",
+      label: "skills.ts",
+      url: "skills.html"
+    },
+    "experience.yml": {
+      lang: "YAML",
+      badge: "YML",
+      badgeClass: "badge-yml",
+      label: "experience.yml",
+      url: "experience.html"
+    },
+    "contact.sh": {
+      lang: "Shell Script",
+      badge: "$_",
+      badgeClass: "badge-sh",
+      label: "contact.sh",
+      url: "contact.html"
+    }
   };
 
-  let openTabs = ["README.md", "skills.ts", "experience.yml", "contact.sh", "projects/voxelCubeLauncher.md"];
-  let activeFile = "README.md";
+  const DEFAULT_TABS = [
+    "README.md",
+    "skills.ts",
+    "experience.yml",
+    "contact.sh",
+    "projects/voxelCubeLauncher.md"
+  ];
+  const TABS_STORAGE_KEY = "portfolio_open_tabs";
+
+  const basePath = document.body.dataset.basePath || "";
+  let activeFile = document.body.dataset.activeFile || "README.md";
+
+  function loadOpenTabs() {
+    try {
+      const raw = sessionStorage.getItem(TABS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter((f) => Boolean(FILE_META[f]));
+          if (!valid.includes(activeFile) && FILE_META[activeFile]) {
+            valid.push(activeFile);
+          }
+          return valid;
+        }
+      }
+    } catch (err) {
+      // Ignore storage errors
+    }
+    return [...DEFAULT_TABS];
+  }
+
+  function saveOpenTabs(tabs) {
+    try {
+      sessionStorage.setItem(TABS_STORAGE_KEY, JSON.stringify(tabs));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  let openTabs = loadOpenTabs();
+  saveOpenTabs(openTabs);
 
   const sidebar = document.getElementById("sidebar");
   const drawerBackdrop = document.getElementById("drawerBackdrop");
@@ -17,10 +86,6 @@
   const breadcrumbFile = document.getElementById("breadcrumbFile");
   const statusLang = document.getElementById("statusLang");
   const emptyEditor = document.getElementById("emptyEditor");
-  const terminalPanel = document.getElementById("terminalPanel");
-  const terminalBody = document.getElementById("terminalBody");
-  const termOutput = document.getElementById("termOutput");
-  const termInput = document.getElementById("termInput");
   const actExplorer = document.getElementById("actExplorer");
 
   function isMobile() {
@@ -56,6 +121,8 @@
     tabBar.innerHTML = "";
     openTabs.forEach((file) => {
       const meta = FILE_META[file];
+      if (!meta) return;
+
       const tab = document.createElement("div");
       tab.className = "tab" + (file === activeFile ? " active" : "");
       tab.setAttribute("role", "tab");
@@ -86,13 +153,7 @@
     });
   }
 
-  function openFile(file) {
-    if (!FILE_META[file]) return;
-    if (!openTabs.includes(file)) {
-      openTabs.push(file);
-    }
-    activeFile = file;
-
+  function syncActiveUI(file) {
     document.querySelectorAll(".code-file").forEach((el) => {
       el.classList.toggle("active", el.dataset.file === file);
     });
@@ -100,18 +161,40 @@
       el.classList.toggle("active", el.dataset.file === file);
     });
     emptyEditor.classList.remove("active");
-
     titlebarText.textContent = `${file} — tahaur-portfolio — Visual Studio Code`;
     breadcrumbFile.textContent = file;
     statusLang.textContent = FILE_META[file].lang;
     renderTabs();
-    closeMobileDrawer();
+  }
+
+  function openFile(file) {
+    if (!FILE_META[file]) return;
+    if (!openTabs.includes(file)) {
+      openTabs.push(file);
+      saveOpenTabs(openTabs);
+    }
+
+    if (file === activeFile && !emptyEditor.classList.contains("active")) {
+      closeMobileDrawer();
+      return;
+    }
+
+    const targetArticle = document.querySelector(`.code-file[data-file="${file}"]`);
+    if (targetArticle && file === activeFile) {
+      emptyEditor.classList.remove("active");
+      syncActiveUI(file);
+      closeMobileDrawer();
+      return;
+    }
+
+    window.location.href = basePath + FILE_META[file].url;
   }
 
   function closeTab(file) {
     const idx = openTabs.indexOf(file);
     if (idx === -1) return;
     openTabs.splice(idx, 1);
+    saveOpenTabs(openTabs);
 
     if (openTabs.length === 0) {
       activeFile = null;
@@ -127,7 +210,7 @@
 
     if (activeFile === file) {
       const nextFile = openTabs[Math.max(0, idx - 1)];
-      openFile(nextFile);
+      window.location.href = basePath + FILE_META[nextFile].url;
     } else {
       renderTabs();
     }
@@ -160,5 +243,9 @@
     renderTabs
   };
 
-  renderTabs();
+  if (FILE_META[activeFile]) {
+    syncActiveUI(activeFile);
+  } else {
+    renderTabs();
+  }
 })();
